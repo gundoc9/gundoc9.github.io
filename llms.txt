@@ -33,6 +33,15 @@ I have worked as an anaesthetist in the UK and Saudi Arabia for more than twenty
 
 - [Built Between Cases](https://ganeshsivasankara.com/built-between-cases/): tools for anaesthesia and intensive care that clinicians have built, most of them with AI, listed by area, by maker and by date, each opened and checked, with its maker and the AI they used where that is known.
 
+## Writing
+
+- [Pushing It](https://ganeshsivasankara.substack.com/p/pushing-it): Substack, 18 November 2026. The smallest syringe exerts the most pressure.
+- [Stopped at v10](https://ganeshsivasankara.substack.com/p/stopped-at-v10): Substack, 11 November 2026. A gastric ultrasound app that stayed on my phone, and the page it led to.
+- [After the greeting](https://ganeshsivasankara.substack.com/p/after-the-greeting): Substack, 20 October 2026. A Saudi Arabic phrase app for anaesthetists who don’t speak Arabic, and what it took to make the voices sound right.
+- [180/110](https://ganeshsivasankara.substack.com/p/180110): Substack, 3 October 2026. The AAGBI moved the pre op assessment clinic blood pressure cut off in January, from 180/110. It is card 1 of 113 on the Guideline Delta Tracker.
+- [A Moving Target](https://ganeshsivasankara.substack.com/p/a-moving-target): Substack, 25 September 2026. Paediatric blood pressure under anaesthesia.
+- [What it took to trust a teaching app I built with an AI](https://ganeshsivasankara.substack.com/p/what-it-took-to-trust-a-teaching): Substack, 13 September 2026. Reading the EEG: fourteen modules on anaesthetic EEG, built on an iPhone, and the checks that caught what the AI got wrong.
+
 ## Elsewhere
 
 - [Newsletter on Substack](https://ganeshsivasankara.substack.com/)
