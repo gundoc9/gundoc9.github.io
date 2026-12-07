@@ -28,6 +28,7 @@ I have worked as an anaesthetist in the UK and Saudi Arabia for more than twenty
 - [Guideline tracker](https://ganeshsivasankara.com/guideline-tracker/): what has changed in anaesthesia guidelines over the last two years, with links to the full text.
 - [Anaesthesia Meetings Almanac](https://ganeshsivasankara.com/anaesthesia-meetings/): anaesthesia congresses, courses and patient safety forums worldwide for the year ahead, with days of the week, abstract and registration deadlines, trainee rates, flights and leave days from your home airport, hotels and restaurants, one-tap calendar entries and reminders, offline once opened, re-checked monthly.
 - [Air meets blood](https://ganeshsivasankara.com/air-meets-blood/): respiratory physiology for the new anaesthetist in 34 short scenes on a working model of the lung, made from my lecture for new anaesthesia residents, with cases to solve, a lung lab, a blood gas reader, an equations card and the follow-up questions.
+- [Children's airways in 3D](https://ganeshsivasankara.com/childrens-airways/): the airways of 190 children aged 1 to 16, each drawn in 3D inside the child's own chest CT from a public set of scans, with the calibre at each level against the size expected for the age, the whole chest round it, and a subglottic stenosis, a mediastinal mass, a tracheo-oesophageal fistula, a double aortic arch or a pulmonary artery sling simulated on any child's airway, with the tube that passes or where its tip should go. For teaching only.
 
 ## Lists
 
