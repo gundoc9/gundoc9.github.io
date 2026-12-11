@@ -1,7 +1,7 @@
 {
  "name": "Children's airways in 3D",
  "short_name": "Airways 3D",
- "description": "The airways of 190 children aged 1 to 16, from their own chest CT scans, with simulated airway problems.",
+ "description": "The airways of 189 children aged 1 to 16, from their own chest CT scans, with simulated airway problems.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
