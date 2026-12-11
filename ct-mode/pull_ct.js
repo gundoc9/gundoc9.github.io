@@ -8,7 +8,7 @@
 //   1. downloads the CT series as the archive's zip and reads the DICOM slices (plain little-endian only);
 //   2. reads the app's own data file and picture for that child from the live site;
 //   3. finds where the app's small CT cut-outs lie in the scan (the match gives the carina's height and the app's origin in the scan);
-//   4. makes one axial slice for each of the app's levels, in the app's own frame, cropped to the trunk, at most 384 pixels wide;
+//   4. makes one axial slice for each of the app's levels, in the app's own frame, cropped to the trunk, at the scan's own detail (512 pixels wide at most);
 //   5. keeps them as one WebP sheet with a JSON record.
 // All the sheets go into one file, saved at the end.
 //
@@ -18,10 +18,10 @@
   'use strict';
   const API = '/nbia-api/services/v1/';
   const APPDATA = 'https://ganeshsivasankara.com/childrens-airways/data/';
-  const MAXPX = 384, QUAL = 0.93, GCOLS = 6, MARGIN_MM = 5;
+  const MAXPX = 512, QUAL = 0.93, GCOLS = 6, MARGIN_MM = 5;
   const prev = window.__run;
   if (prev && prev.state === 'running') { window.__installed = 'still running, nothing changed'; return; }
-  const R = window.__run = { v: 6, state: 'idle', i: 0, order: [], done: [], log: [], pieces: [], pieceBytes: 0, nOk: 0, nErr: 0, live: 0, t0: 0, cur: {}, stop: false, keep: {}, keepIds: null, part: null, recs: [] };
+  const R = window.__run = { v: 7, state: 'idle', i: 0, order: [], done: [], log: [], pieces: [], pieceBytes: 0, nOk: 0, nErr: 0, live: 0, t0: 0, cur: {}, stop: false, keep: {}, keepIds: null, part: null, recs: [] };
   const say = s => { R.log.push(Math.round((Date.now() - (R.t0 || Date.now())) / 1000) + 's ' + s); if (R.log.length > 600) R.log.shift(); };
   const u16 = (b, p) => b[p] | (b[p + 1] << 8);
   const u32 = (b, p) => (b[p] | (b[p + 1] << 8) | (b[p + 2] << 16) | (b[p + 3] << 24)) >>> 0;
@@ -267,7 +267,9 @@
     const gx0 = cxm - 75, gw = Math.round(150 / cs), gy0 = V.ys0, gh = Math.floor((V.rows - 1) * V.psr / cs);
     const g = new Float32Array(gw * gh), cnt = new Uint16Array(gw * gh), map = new Float32Array((gw - nc + 1) * (gh - nc + 1)), cands = [];
     const c0 = clamp(Math.floor((gx0 - V.xs0) / V.psc), 0, V.cols - 1), c1 = clamp(Math.ceil((gx0 + gw * cs - V.xs0) / V.psc), 0, V.cols - 1);
-    for (let i = i0; i < i1; i++) {
+    const dzq = []; for (let i = 1; i < V.n; i++) dzq.push(V.zs[i - 1] - V.zs[i]); dzq.sort((a, b) => a - b);
+    const stepC = Math.max(1, Math.round(1.5 / (dzq[dzq.length >> 1] || 2)));
+    for (let i = i0; i < i1; i += stepC) {
       g.fill(0); cnt.fill(0);
       for (let r = 0; r < V.rows; r++) { const gy = Math.floor((V.ys0 + r * V.psr - gy0) / cs); if (gy < 0 || gy >= gh) continue;
         for (let c = c0; c <= c1; c++) { const gx = Math.floor((V.xs0 + c * V.psc - gx0) / cs); if (gx < 0 || gx >= gw) continue; g[gy * gw + gx] += toneA(V.px(i, r, c)); cnt[gy * gw + gx]++; } }
@@ -286,7 +288,7 @@
       cands.push({ i, ncc: best, x: gx0 + (bx + nc / 2) * cs, y: gy0 + (by + nc / 2) * cs });
     }
     cands.sort((a, b) => b.ncc - a.ncc);
-    const top = []; for (const c of cands) { if (top.every(t => Math.abs(t.i - c.i) > 2)) top.push(c); if (top.length === 3) break; }
+    const top = []; for (const c of cands) { if (top.every(t => Math.abs(t.i - c.i) > 2 * stepC)) top.push(c); if (top.length === 3) break; }
     // fine: several cut-outs together, the height in steps down to an eighth of a millimetre, the place to a fraction of a pixel
     const fit = (t0) => {
       let zc = V.zs[t0.i] - Y[kA], x0 = t0.x - sl.X[kA], y0 = t0.y + sl.Z[kA], score = -2;
@@ -482,9 +484,9 @@
       (sl.c[k] || []).forEach(p => { x.beginPath(); for (let j = 0; j < p.length; j += 2) { const X = sl.X[k] + p[j] / 10, Z = sl.Z[k] - p[j + 1] / 10, u = (X - rec.X0) / rec.mm, v = (rec.Z0 - Z) / rec.mm; if (j) x.lineTo(ox + u * s, oy + v * s); else x.moveTo(ox + u * s, oy + v * s); } x.closePath(); x.stroke(); });
     };
     if (mode === 'raw') { // the slices as they travel, at their own size, as many as fit
-      const cols = Math.floor(VW / rec.W), rows = Math.floor(VH / rec.H), per = cols * rows, k0 = (page || 0) * per; x.imageSmoothingEnabled = false;
-      for (let j = 0; j < per && k0 + j < n; j++) { const s = src(k0 + j); x.drawImage(K.cn, s[0], s[1], s[2], s[3], (j % cols) * rec.W, Math.floor(j / cols) * rec.H, rec.W, rec.H); }
-      return { per, pages: Math.ceil(n / per), cols, rows, W: rec.W, H: rec.H, k0 };
+      const tw = opt.tw || rec.W, th = Math.round(rec.H * tw / rec.W), cols = Math.floor(VW / tw), rows = Math.floor(VH / th), per = cols * rows, k0 = (page || 0) * per; x.imageSmoothingEnabled = tw !== rec.W;
+      for (let j = 0; j < per && k0 + j < n; j++) { const s = src(k0 + j); x.drawImage(K.cn, s[0], s[1], s[2], s[3], (j % cols) * tw, Math.floor(j / cols) * th, tw, th); }
+      return { per, pages: Math.ceil(n / per), cols, rows, tw, th, k0 };
     }
     if (mode === 'one') { // one level as large as fits, with the outline
       const k = page || 0, s = Math.min(VW / rec.W, VH / rec.H), a = src(k); x.drawImage(K.cn, a[0], a[1], a[2], a[3], 0, 0, rec.W * s, rec.H * s); if (!opt.bare) outline(k, 0, 0, s);
