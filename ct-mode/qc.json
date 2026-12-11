@@ -135,8 +135,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 136582,
-    "also-320-82": 91086
+    "main": 137398,
+    "also-320-82": 90990
    }
   },
   "DB982328": {
@@ -395,8 +395,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 125878,
-    "also-320-82": 83118
+    "main": 125884,
+    "also-320-82": 83126
    }
   },
   "050CB44A": {
@@ -1799,8 +1799,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 172434,
-    "also-320-82": 114920
+    "main": 172428,
+    "also-320-82": 114914
    }
   },
   "54BC2D63": {
@@ -2631,8 +2631,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 173146,
-    "also-320-82": 110148
+    "main": 173228,
+    "also-320-82": 110226
    }
   },
   "D1572D48": {
@@ -3043,8 +3043,8 @@
     "maker": "SIEMENS"
    },
    "bytes": {
-    "main": 202562,
-    "also-320-82": 140552
+    "main": 202494,
+    "also-320-82": 140546
    }
   },
   "03A54FD1": {
@@ -4238,8 +4238,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 195846,
-    "also-320-82": 129246
+    "main": 195828,
+    "also-320-82": 129238
    }
   },
   "8110AFDA": {
@@ -4706,8 +4706,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 374700,
-    "also-320-82": 243560
+    "main": 374872,
+    "also-320-82": 243478
    }
   },
   "6D6D4CD1": {
@@ -4914,8 +4914,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 338908,
-    "also-320-82": 228756
+    "main": 338904,
+    "also-320-82": 228754
    }
   },
   "1471A6A5": {
@@ -5018,7 +5018,7 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 213872,
+    "main": 213870,
     "also-320-82": 141450
    }
   },
@@ -5226,8 +5226,8 @@
     "maker": "SIEMENS"
    },
    "bytes": {
-    "main": 197356,
-    "also-320-82": 132406
+    "main": 197300,
+    "also-320-82": 132456
    }
   },
   "1069C71E": {
@@ -5487,7 +5487,7 @@
    },
    "bytes": {
     "main": 194318,
-    "also-320-82": 131310
+    "also-320-82": 131308
    }
   },
   "3DA8BA0F": {
@@ -6006,8 +6006,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 497964,
-    "also-320-82": 336266
+    "main": 497942,
+    "also-320-82": 336322
    }
   },
   "1F5E00BB": {
@@ -6214,8 +6214,8 @@
     "maker": "SIEMENS"
    },
    "bytes": {
-    "main": 219560,
-    "also-320-82": 153862
+    "main": 219542,
+    "also-320-82": 153870
    }
   },
   "1360E26F": {
@@ -6422,8 +6422,8 @@
     "maker": "SIEMENS"
    },
    "bytes": {
-    "main": 284610,
-    "also-320-82": 194050
+    "main": 284616,
+    "also-320-82": 194086
    }
   },
   "1DFF8B65": {
@@ -6526,8 +6526,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 466626,
-    "also-320-82": 310952
+    "main": 466628,
+    "also-320-82": 310950
    }
   },
   "4934405E": {
@@ -7150,8 +7150,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 393294,
-    "also-320-82": 260106
+    "main": 393532,
+    "also-320-82": 260100
    }
   },
   "52AA7DB5": {
@@ -7254,8 +7254,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 559680,
-    "also-320-82": 369952
+    "main": 559650,
+    "also-320-82": 370128
    }
   },
   "0BBDB755": {
@@ -7996,7 +7996,7 @@
    "air_in_outline_min": 0.994,
    "two_bronchi_app_Y": -0.06,
    "two_bronchi_ct_Y": -0.06,
-   "lung_dice": 0.929,
+   "lung_dice": 0.933,
    "lung_levels": 34,
    "right_lung_on_left": true,
    "oesophagus_behind_airway": true,
@@ -8016,8 +8016,8 @@
     511,
     289
    ],
-   "removed_share": 0.34,
-   "dense_outside": 0.0076,
+   "removed_share": 0.343,
+   "dense_outside": 0.0084,
    "levels": 37,
    "fetch_like_med": 996,
    "fetch_like_min": 994,
@@ -8034,8 +8034,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 408534,
-    "also-320-82": 250418
+    "main": 408348,
+    "also-320-82": 249698
    }
   },
   "4939A45F": {
@@ -8138,8 +8138,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 274798,
-    "also-320-82": 185318
+    "main": 274788,
+    "also-320-82": 185312
    }
   },
   "6488A2EE": {
@@ -9101,14 +9101,14 @@
    },
    "frame_mm": [
     459.1,
-    282.1
+    276.7
    ],
    "source_px": [
     511,
-    314
+    308
    ],
-   "removed_share": 0.283,
-   "dense_outside": 0.0159,
+   "removed_share": 0.284,
+   "dense_outside": 0.0171,
    "levels": 41,
    "fetch_like_med": 999,
    "fetch_like_min": 995,
@@ -9125,8 +9125,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 402412,
-    "also-320-82": 263268
+    "main": 397466,
+    "also-320-82": 259522
    }
   },
   "BC9C164F": {
@@ -9229,8 +9229,8 @@
     "maker": "SIEMENS"
    },
    "bytes": {
-    "main": 355658,
-    "also-320-82": 240268
+    "main": 355692,
+    "also-320-82": 240206
    }
   },
   "B1CA7F8B": {
@@ -9697,8 +9697,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 627248,
-    "also-320-82": 414308
+    "main": 627660,
+    "also-320-82": 414250
    }
   },
   "80953A20": {
@@ -9801,8 +9801,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 449804,
-    "also-320-82": 294132
+    "main": 449746,
+    "also-320-82": 294088
    }
   },
   "7F0165B3": {
@@ -9836,7 +9836,7 @@
     327
    ],
    "removed_share": 0.378,
-   "dense_outside": 0.0068,
+   "dense_outside": 0.0069,
    "levels": 40,
    "fetch_like_med": 999,
    "fetch_like_min": 998,
@@ -9853,7 +9853,7 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 379468,
+    "main": 379444,
     "also-320-82": 249018
    }
   },
@@ -9905,8 +9905,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 553016,
-    "also-320-82": 366176
+    "main": 553426,
+    "also-320-82": 365960
    }
   }
  }

@@ -120,15 +120,25 @@ def check_child(rec, hu, d, tiles, chest, mask):
             if not q['oesophagus_behind_airway']: bad.append('the oesophagus is not behind the airway')
     return q, bad
 
-def prep_child(rec, lv, Ys=None, chest=None, info=None):
+def airway_masks(rec, d, shape):
+    """The app's airway trace at each level as a mask on the slices' pixels, grown by 3 mm."""
+    sl = d['sl']; H, W = shape; mm, X0, Z0 = rec['mm'], rec['X0'], rec['Z0']; n = len(sl['Y']); out = np.zeros((n, H, W), bool)
+    r = max(1, int(round(3.0 / mm))); k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    for i in range(n):
+        pts = [np.stack([(sl['X'][i] + np.array(p[0::2]) / 10.0 - X0) / mm, (Z0 - (sl['Z'][i] - np.array(p[1::2]) / 10.0)) / mm], 1).round().astype(np.int32) for p in sl['c'][i] if len(p) >= 6]
+        if not pts: continue
+        m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, pts, 1); out[i] = cv2.dilate(m, k).astype(bool)
+    return out
+
+def prep_child(rec, lv, Ys=None, chest=None, info=None, air=None):
     """The child's slices in HU, the mask of the child, the frame (the trunk and 4 mm) the pictures are cut to, and the pictures' grey.
     Ys are the levels' heights and chest the experts' outlines (C, labels), when the app has them for this child."""
     hu = ctlib.to_hu(lv, rec.get('tone')); n, H, W = hu.shape; mm = rec['mm']
-    wide = inner = have = None
+    wide = inner = have = lungs = None
     if chest is not None and Ys is not None:
-        wide, inner, have, has_body = experts.experts_body(chest[0], chest[1], rec, Ys, (H, W))
-        if not has_body: wide = inner = have = None
-    mask, trunk = ctlib.body_mask(hu, mm, wide, inner, have, info)
+        wide, inner, have, has_body, lungs = experts.experts_body(chest[0], chest[1], rec, Ys, (H, W))
+        if not has_body: wide = inner = have = lungs = None
+    mask, trunk = ctlib.body_mask(hu, mm, wide, inner, have, info, lungs, air)
     ys = np.where(trunk.any((0, 2)))[0]; xs = np.where(trunk.any((0, 1)))[0]; pad = int(round(4.0 / mm))
     box = (max(0, ys.min() - pad), min(H, ys.max() + 1 + pad), max(0, xs.min() - pad), min(W, xs.max() + 1 + pad))
     g = grey(hu); g[~mask] = 0
@@ -192,7 +202,7 @@ def one_child(job):
     lv = ctlib.levels_of(rec, sheet)
     chest = chest_for(cid, kid)
     minfo = {}
-    hu, mask, box, g = prep_child(rec, lv, d['sl']['Y'], chest, minfo)
+    hu, mask, box, g = prep_child(rec, lv, d['sl']['Y'], chest, minfo, airway_masks(rec, d, lv.shape[1:]))
     q, b2 = check_child(rec, hu, d, app_tiles(cid, d), chest, mask); bad += b2; q['mask'] = minfo
     y0, y1, x0, x1 = box; mm = rec['mm']
     q.update(frame_mm=[round((x1 - x0) * mm, 1), round((y1 - y0) * mm, 1)], source_px=[int(x1 - x0), int(y1 - y0)], removed_share=round(float(1 - mask.mean()), 3),

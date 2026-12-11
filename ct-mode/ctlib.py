@@ -48,15 +48,17 @@ def _no_crumbs(m, core):
     good = [c for c in np.unique(cl[core]) if c > 0 and area[c] >= 0.01 * area.max()]
     return np.isin(cl, good)
 
-def body_mask(hu, mm, wide=None, inner=None, have=None, info=None):
+def body_mask(hu, mm, wide=None, inner=None, have=None, info=None, lungs=None, airway=None):
     """For a stack [levels, H, W] in HU: True inside the child. The table, the mattress, sheets, tubing and anything else lying
     apart from the child are outside. Thin things are taken off first (they are what joins a child to the table), then every piece
     that is not part of the child is dropped, then the child's own edge is restored and the air inside it (lungs, airway) filled in.
     wide and inner, when given, are the experts' body outline on the same pixels (see experts.py) and have says which levels it
     covers. The outline says what is the child and what is not; the density says exactly where the skin is. At each level the
     distance between the two is measured where the skin is free (it differs from child to child, up to 2.5 mm), and whatever lies
-    further out than that plus 1.5 mm goes: a table the back rests on, a ring or a hand on the chest. Air is filled in only where
-    it is inside the outline (not a pocket between the back and a table's shell), and thin things still hanging on are shaved off.
+    further out than that plus 1.5 mm goes: a table the back rests on, a ring or a hand on the chest. A space of air is filled in
+    only where it is the child's: where the experts drew lung (lungs, their outlines grown by 3 mm), where the app traces the
+    airway (airway), or where it lies at least 6 mm inside the child. A pocket between the back and a table's shell stays open,
+    so the shell, like any thin thing still hanging on, is shaved off (things under 8 mm thick; behind the child, under 13 mm).
     Returns (mask, trunk): the trunk is the child's main piece, which the pictures are framed on. info, a dict, receives measurements."""
     n, H, W = hu.shape
     tissue = hu > -350
@@ -71,7 +73,7 @@ def body_mask(hu, mm, wide=None, inner=None, have=None, info=None):
     keep = np.zeros(nl + 1, bool); keep[vol >= 0.02 * vol[big]] = True; keep[0] = False
     kept = keep[lab]
     out = np.zeros_like(kept); offs = []; cuts = []
-    k2 = _disc(r + 1); k3mm = _disc(max(1, int(round(3.0 / mm)))); ks = _disc(max(2, int(round(4.0 / mm)))); kback = _disc(max(1, int(round(2.0 / mm)))); e3 = np.ones((3, 3), np.uint8)
+    k2 = _disc(r + 1); k3mm = _disc(max(1, int(round(3.0 / mm)))); ks = _disc(max(2, int(round(4.0 / mm)))); ks2 = _disc(max(3, int(round(6.5 / mm)))); kback = _disc(max(1, int(round(2.0 / mm)))); e3 = np.ones((3, 3), np.uint8)
     def skin(c, i):                                                    # a core, back out to the skin
         m = cv2.dilate(c.astype(np.uint8), k2).astype(bool) & (hu[i] > -500)
         return cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, k).astype(bool)
@@ -113,10 +115,21 @@ def body_mask(hu, mm, wide=None, inner=None, have=None, info=None):
         if holes.any():
             nh, hl = cv2.connectedComponents(holes.astype(np.uint8), connectivity=4)
             tot = np.bincount(hl.ravel(), minlength=nh); ins = np.bincount(hl[inner[i]].ravel(), minlength=nh)
-            good = np.where((ins >= 0.5 * tot) & (np.arange(nh) > 0))[0]
-            m |= np.isin(hl, good)
+            ok = (ins >= 0.5 * tot) & (np.arange(nh) > 0)
+            if lungs is not None:
+                deep = cv2.distanceTransform((m | holes).astype(np.uint8), cv2.DIST_L2, 5)        # how far inside the child, pixels
+                least = ndi.minimum(deep, labels=hl, index=np.arange(nh)); least = np.asarray(least, float)
+                mine = (np.bincount(hl[lungs[i]].ravel(), minlength=nh) >= 0.3 * tot) | (least * mm >= 6.0)
+                if airway is not None: mine |= np.bincount(hl[airway[i]].ravel(), minlength=nh) > 0
+                ok &= mine
+            m |= np.isin(hl, np.where(ok)[0])
         solid = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, ks)                 # shave thin things still hanging on
         m &= cv2.dilate(solid, kback).astype(bool)
+        rows = np.where(m.any(1))[0]
+        if len(rows):                                                  # behind the child a table's double shell is thicker: shave deeper there
+            cy = int(round(float(np.average(np.arange(H), weights=m.sum(1)))))
+            solid2 = cv2.dilate(cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, ks2), kback).astype(bool)
+            m[cy:] &= solid2[cy:]
         out[i] = _no_crumbs(m, (trunk0[i] | pieces[i]) & m)
     if info is not None: info['pieces_kept'] = int(extra.sum()); info['pieces_dropped'] = dropped
     if info is not None and offs:
