@@ -39,6 +39,15 @@ def app_tone(hu):
 def _disc(r):
     return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
 
+def _no_crumbs(m, core):
+    """Of the pieces of a level's mask, keep those that hold some of the child's core and are at least a hundredth of the largest
+    piece: a speck of table or a sliver of an arm at the picture's edge goes."""
+    nc, cl, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), connectivity=8)
+    if nc <= 2: return m
+    area = st[:, cv2.CC_STAT_AREA].copy(); area[0] = 0
+    good = [c for c in np.unique(cl[core]) if c > 0 and area[c] >= 0.01 * area.max()]
+    return np.isin(cl, good)
+
 def body_mask(hu, mm, wide=None, inner=None, have=None, info=None):
     """For a stack [levels, H, W] in HU: True inside the child. The table, the mattress, sheets, tubing and anything else lying
     apart from the child are outside. Thin things are taken off first (they are what joins a child to the table), then every piece
@@ -93,7 +102,7 @@ def body_mask(hu, mm, wide=None, inner=None, have=None, info=None):
     pieces = extra[lab]; trunk0 = lab == big; dropped = int(keep.sum()) - 1 - int(extra.sum())
     for i in range(n):
         if not use[i]:
-            out[i] = ndi.binary_fill_holes(skin(kept[i], i)); continue
+            m = ndi.binary_fill_holes(skin(kept[i], i)); out[i] = _no_crumbs(m, kept[i] & m); continue
         m = skin(trunk0[i], i)
         cut = m & ~allow[i]                                            # solid things beyond the skin
         m &= allow[i]; cuts.append(float(cut.sum()) * mm * mm)
@@ -108,11 +117,7 @@ def body_mask(hu, mm, wide=None, inner=None, have=None, info=None):
             m |= np.isin(hl, good)
         solid = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, ks)                 # shave thin things still hanging on
         m &= cv2.dilate(solid, kback).astype(bool)
-        nc, cl = cv2.connectedComponents(m.astype(np.uint8), connectivity=8)             # crumbs: keep the pieces that hold some of the child's core
-        if nc > 2:
-            good = np.unique(cl[(trunk0[i] | pieces[i]) & m]); good = good[good > 0]
-            m = np.isin(cl, good)
-        out[i] = m
+        out[i] = _no_crumbs(m, (trunk0[i] | pieces[i]) & m)
     if info is not None: info['pieces_kept'] = int(extra.sum()); info['pieces_dropped'] = dropped
     if info is not None and offs:
         info['outline_inside_skin_mm'] = round(float(np.median(offs)), 2); info['outline_inside_skin_max_mm'] = round(float(np.max(offs)), 2)

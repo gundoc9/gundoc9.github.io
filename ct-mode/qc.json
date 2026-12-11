@@ -222,7 +222,7 @@
     341
    ],
    "removed_share": 0.462,
-   "dense_outside": 0.0034,
+   "dense_outside": 0.0036,
    "levels": 22,
    "fetch_like_med": 998,
    "fetch_like_min": 996,
@@ -239,8 +239,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 138726,
-    "also-320-82": 93370
+    "main": 138486,
+    "also-320-82": 93368
    }
   },
   "40FEFEF6": {
@@ -2787,8 +2787,8 @@
     "maker": "SIEMENS"
    },
    "bytes": {
-    "main": 182786,
-    "also-320-82": 121446
+    "main": 182896,
+    "also-320-82": 121518
    }
   },
   "4EF8F066": {
@@ -3077,7 +3077,7 @@
     421
    ],
    "removed_share": 0.446,
-   "dense_outside": 0.0064,
+   "dense_outside": 0.0065,
    "levels": 22,
    "fetch_like_med": 999,
    "fetch_like_min": 996,
@@ -3094,8 +3094,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 170508,
-    "also-320-82": 115880
+    "main": 170276,
+    "also-320-82": 115714
    }
   },
   "3ED0F03C": {
@@ -4689,7 +4689,7 @@
     380
    ],
    "removed_share": 0.444,
-   "dense_outside": 0.0023,
+   "dense_outside": 0.0025,
    "levels": 43,
    "fetch_like_med": 999,
    "fetch_like_min": 997,
@@ -4706,8 +4706,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 375202,
-    "also-320-82": 243806
+    "main": 374700,
+    "also-320-82": 243560
    }
   },
   "6D6D4CD1": {
@@ -8242,8 +8242,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 471968,
-    "also-320-82": 283872
+    "main": 471860,
+    "also-320-82": 283884
    }
   },
   "B5DBD686": {
@@ -9088,7 +9088,7 @@
    "air_in_outline_min": 0.998,
    "two_bronchi_app_Y": 0.19,
    "two_bronchi_ct_Y": 0.19,
-   "lung_dice": 0.964,
+   "lung_dice": 0.965,
    "lung_levels": 36,
    "right_lung_on_left": true,
    "mask": {
@@ -9107,8 +9107,8 @@
     511,
     314
    ],
-   "removed_share": 0.281,
-   "dense_outside": 0.0147,
+   "removed_share": 0.283,
+   "dense_outside": 0.0159,
    "levels": 41,
    "fetch_like_med": 999,
    "fetch_like_min": 995,
@@ -9125,8 +9125,8 @@
     "maker": "GE MEDICAL SYSTEMS"
    },
    "bytes": {
-    "main": 410600,
-    "also-320-82": 266840
+    "main": 402412,
+    "also-320-82": 263268
    }
   },
   "BC9C164F": {
