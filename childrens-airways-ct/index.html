@@ -51,14 +51,6 @@ body.loading .hud{opacity:0}
 #loupe{position:fixed;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff;background:#000;cursor:ns-resize}
 #cut{position:absolute;left:0;top:0;width:100%;height:100%;background-repeat:no-repeat}
 #lsv{position:absolute;left:0;top:0;width:100%;height:100%}
-#loupe.scope{background:transparent}
-#loupe.scope #cut,#loupe.scope #mcut,#loupe.scope #lsv{visibility:hidden}
-#loupe.scope #rm{left:auto;right:9.5%}
-#scp{position:fixed;height:max(44px,calc(44px*var(--u)));min-width:48px;padding:0 calc(4px*var(--u));background:none;border:0;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;color:#fff}
-#scp span{display:block;padding:calc(6px*var(--u)*var(--sk,1)) calc(13px*var(--u)*var(--sk,1)) calc(7px*var(--u)*var(--sk,1));border-radius:calc(17px*var(--u));background:rgba(0,0,0,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);font:400 max(14px,calc(19px*var(--u)*var(--sk,1)))/1 "Shoulders";white-space:nowrap}
-#scp[aria-pressed="true"] span{background:#fff;color:#000;box-shadow:none}
-#scp:focus-visible{outline:none}
-#scp:focus-visible span{outline:2px solid #8FE0FF;outline-offset:2px}
 #rm{position:absolute;left:9.5%;top:27%;font:700 calc(18px*var(--u))/1 "Shoulders";text-shadow:0 0 3px #000,0 0 5px #000;pointer-events:none}
 #slab{position:absolute;left:0;right:0;top:7%;text-align:center;font:400 calc(15px*var(--u))/1 "Work";text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none}
 .chip{position:fixed;background:rgba(0,0,0,.74);border-radius:calc(12px*var(--u));padding:calc(12px*var(--u)) calc(16px*var(--u)) calc(12px*var(--u)) calc(14px*var(--u));pointer-events:none}
@@ -211,7 +203,7 @@ body.row2 #tstb .lg{display:none}body.row2 #tstb .st{display:inline}
 #ostart{display:block;width:100%;height:calc(54px*var(--u));margin-top:calc(14px*var(--u));border-radius:calc(27px*var(--u));background:#fff;color:#000;font:700 calc(27px*var(--u))/1 "Shoulders";letter-spacing:.01em;cursor:pointer}
 #ostart:focus-visible{outline:2px solid #8FE0FF;outline-offset:3px}
 /* while the opening screen is up, only the picture shows behind it */
-body.opening .hud,body.opening #scp,body.opening #pill,body.opening #info,body.opening #simb,body.opening #tstb,body.opening #chb,body.opening #ctb,body.opening #ctp,body.opening #olab,body.opening #bar{visibility:hidden}
+body.opening .hud,body.opening #pill,body.opening #info,body.opening #simb,body.opening #tstb,body.opening #chb,body.opening #ctb,body.opening #ctp,body.opening #olab,body.opening #bar{visibility:hidden}
 @media (prefers-reduced-motion:reduce){#open,#owin::after{transition:none}}
 /* a short phone held upright: the window stands beside the title */
 @media (orientation:portrait) and (max-height:719px){
@@ -273,7 +265,6 @@ body.opening .hud,body.opening #scp,body.opening #pill,body.opening #info,body.o
 <div id="sa" aria-hidden="true"></div>
 <svg id="ov" class="hud" aria-hidden="true"><line id="lvl" stroke="#fff" stroke-opacity=".62" stroke-width="1.2" style="display:none"/><line id="lvr" stroke="#fff" stroke-opacity=".62" stroke-width="1.2" style="display:none"/><ellipse id="ring" fill="none" stroke="#fff" stroke-width="1.8"/><line id="link" stroke="#fff" stroke-width="1.5"/><g id="tipm" style="display:none"><ellipse id="tipr" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 3"/><text id="tipt" text-anchor="end">Tube tip</text></g><path id="clk" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" style="display:none"/></svg>
 <div id="loupe" class="hud" aria-hidden="true"><div id="cut"></div><canvas id="mcut" hidden></canvas><svg id="lsv"><defs><filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="nz" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter></defs><g id="ms"></g><circle id="exp" cx="0" cy="0" fill="none" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/><g id="ct" fill="none" stroke-width="2.3" stroke-linejoin="round"></g><g id="tb"></g></svg><span id="rm">R</span><span id="slab" hidden>Simulated</span></div>
-<button id="scp" class="hud" type="button" aria-pressed="false" aria-label="Scope: the airway as seen down a fibrescope, looking at this level" hidden><span>Scope</span></button>
 <div id="num" class="chip hud" aria-live="polite"><div class="big"><span id="dv"></span><small id="du">mm</small></div><div class="exp" id="ev"></div><div class="why" id="why" hidden>Limited by the narrowed trachea</div></div>
 <div id="pill"><button id="prev" type="button" aria-label="Previous child"><svg viewBox="0 0 10 18" aria-hidden="true"><path d="M8.5 1.5 1.5 9l7 7.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="who" type="button" aria-haspopup="dialog"></button><button id="next" type="button" aria-label="Next child"><svg viewBox="0 0 10 18" aria-hidden="true"><path d="M1.5 1.5 8.5 9l-7 7.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <button id="info" type="button" aria-label="About these airways" aria-haspopup="dialog">i</button>
@@ -326,9 +317,6 @@ body.opening .hud,body.opening #scp,body.opening #pill,body.opening #info,body.o
 <p>The outline on the slice is the airway's trace at that level, the trace the 3D is built from. Nothing else on the slice is outlined. Labels names the trachea, the carina and the main bronchi, and the oesophagus where the experts' outline gives its place. The scans carry no outline of the great vessels, so none are named.</p>
 <p>There is one slice for each level of the airway, from the top of the airway shown to about a centimetre below the carina. Each is made from the scan's own slices at that height, cropped to the trunk, with the scanner's table taken out. One grey scale serves the airway, the lungs and the mediastinum: air is black, lung is dark grey, bone is white. While the level moves, the two nearest slices are blended. CT is not offered inside a simulation, because the scan shows the child's own airway.</p>
 <p>CT: Pediatric-CT-SEG, Jordan et al., The Cancer Imaging Archive, CC BY 4.0 (<a href="https://doi.org/10.7937/TCIA.X0H0-1706" target="_blank" rel="noopener">doi.org/10.7937/TCIA.X0H0-1706</a>).</p>
-<h3>The view down a fibrescope</h3>
-<p>In a simulation, Scope at the foot of the circle turns it into the airway seen down a fibrescope from the head of the bed, looking at the level from just above it. The front of the trachea is at 12 o'clock and the child's right is on the right, as in Campos's guidance for anaesthetists (Rev Mex Anest 2011;34 Suppl 1:S264-S269). A fine white line marks the level of the scan's cut. At the level where the trachea divides the scope looks at the carina; below it the scope goes down the right main bronchus, or the one the simulation narrows. Each simulation shows in it: the narrowed subglottis, the mass or the vessels pressing on the wall, the fistula's opening in the back wall.</p>
-<p>The view is built on the traced airway. The light, the colour of the lining and the cartilage rings are drawn in; nothing in the circle is filmed.</p>
 <h3>Simulated subglottic stenosis</h3>
 <p>Simulate adds a stenosis below the cords and puts in the largest tube that passes. These chest scans do not reach the larynx, so the larynx is drawn above the child's own trachea, and the airway is shown cut open so the tube can be seen lying in it.</p>
 <p>The cords are placed at the cords-to-carina length usual for the age (Griscom and Wohl), and the bottom of the cricoid a fifth of that length below them, inside the distances measured in children's larynges (Isa and colleagues, Anesth Analg 2021;133:894-902).</p>
@@ -445,7 +433,7 @@ if(!gl){try{g2=cv.getContext("2d");}catch(e){g2=null;}}
 if(gl){
   /* a phone may take the 3D context away from a tab in the background, and hand it back later */
   cv.addEventListener("webglcontextlost",function(e){e.preventDefault();lost=true;redraw();});
-  cv.addEventListener("webglcontextrestored",function(){lost=!glSetup();scopeReup();if(!lost&&S.c){upload(S.c);if(SIM.g)simUpload(true);if(massOn()){MASS.cid=null;MASS.glset=false;massChild();massQuick();massFull();}else MASS.glset=false;FIST.glset=false;FIST.cid=null;if(fistOn())fistEnter();chestReup();redraw();}});
+  cv.addEventListener("webglcontextrestored",function(){lost=!glSetup();if(!lost&&S.c){upload(S.c);if(SIM.g)simUpload(true);if(massOn()){MASS.cid=null;MASS.glset=false;massChild();massQuick();massFull();}else MASS.glset=false;FIST.glset=false;FIST.cid=null;if(fistOn())fistEnter();chestReup();redraw();}});
 }
 
 /* ---------------- data: the child on screen, its two neighbours and three recent ones are kept; the rest are let go ---------------- */
@@ -1729,7 +1717,7 @@ function draw(){
   var rxx=(xb-xa)/2,ryy=clamp(Math.min(rx,rxx)*0.24,3.5,16*L.u);
   ring.setAttribute("cx",((xa+xb)/2).toFixed(1));ring.setAttribute("cy",ry0.toFixed(1));ring.setAttribute("rx",rxx.toFixed(1));ring.setAttribute("ry",ryy.toFixed(1));
   loupe.style.top=(lcy-L.LR)+"px";
-  scopePlace(lcy);addrSoon();
+  addrSoon();
   /* the tube tip by the rule: a dashed ring round the airway where the tip goes, with its name */
   var tY=null,tXZ=null;if(mo&&vascOn()&&VASC.showTip&&VASC.tipXZ){tY=VASC.tipY;tXZ=VASC.tipXZ;}else if(mo&&MASS.res&&MASS.res.tip!==null&&MASS.tipXZ&&!(vascOn()&&VASC.kind===1)){tY=MASS.res.tip;tXZ=MASS.tipXZ;}else if(fistLive()&&FIST.geo.tip!==null&&FIST.tipXZ){tY=FIST.geo.tip;tXZ=FIST.tipXZ;}
   if(tY!==null&&!asking()){var tx=tXZ[0]-d.piv[0],tz=tXZ[1]-d.piv[1],tcx=ax+(tx*c+tz*s)/sc,tcy=(Y1-tY)/sc,trx=(tXZ[2]+1.0)/sc+5;
@@ -2833,213 +2821,6 @@ cv.chestInfo=function(x,y){
   return o;
 };
 /* CHEST-PAGE-END */
-/* SCOPE-PAGE-BEGIN */
-/* ---------------- the view down a fibrescope ---------------- */
-/* Inside a simulation, Scope turns the circle into the airway seen down a fibrescope from the head of the bed, looking at the level from just
-   above it: the front of the trachea at 12 o'clock and the child's right on the right (Campos, Rev Mex Anest 2011;34 Suppl 1:S264-S269). Below
-   the carina the scope goes down one main bronchus: the right, or the one the simulation narrows. The light, the lining and the rings are drawn
-   on the traced airway. */
-var SCOPE={on:false,p:null,pw:null,pq:null,qb:null,cam:null,fov:100*Math.PI/180},scp=$("scp");
-var SCU=["PV","E","F","UP","CI","RS","D0","LV","TN","YK","SE","EA","TA","EB","TB"];
-var VSSC="attribute vec3 p;attribute vec3 n;uniform mat4 PV;varying vec3 vw;varying vec3 vn;void main(){vw=p;vn=n;gl_Position=PV*vec4(p,1.0);}";
-/* the same, with the wall moved by a mass or a vessel: its normals turned by the same move */
-var VSSW=MGL+MGLF+"attribute vec3 p;attribute vec3 n;uniform mat4 PV;varying vec3 vw;varying vec3 vn;"+
-  "void main(){vec3 q=mfwd(p);float e=0.05;vec3 j1=(mfwd(p+vec3(e,0.0,0.0))-q)/e,j2=(mfwd(p+vec3(0.0,e,0.0))-q)/e,j3=(mfwd(p+vec3(0.0,0.0,e))-q)/e;"+
-  "vec3 m=n.x*cross(j2,j3)+n.y*cross(j3,j1)+n.z*cross(j1,j2);float l=length(m);vn=l>1e-6?m/l:n;vw=q;gl_Position=PV*vec4(q,1.0);}";
-/* the lining, lit from the tip of the scope: it dims with distance, the cartilage rings show as pale arches at the front and sides, the back wall
-   is the smoother, redder membranous part with fine folds along it, and a wet sheen where the wall faces the light. Where the traced airway
-   ends in a bronchus the lumen goes on into the dark. A fine white line marks the level of the scan's cut, the same width wherever it falls. */
-var FSSC="#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n"+
-  "uniform vec3 E;uniform vec3 F;uniform vec3 UP;uniform vec4 CI;uniform vec4 RS;uniform float D0;uniform vec4 LV;uniform vec4 TN;uniform vec4 YK;uniform float SE;"+
-  "uniform vec4 HO;uniform vec2 RUN;uniform float RK;uniform vec4 EA;uniform vec4 TA;uniform vec4 EB;uniform vec4 TB;varying vec3 vw;varying vec3 vn;"+
-  "void main(){vec2 q=gl_FragCoord.xy-CI.xy;float rr=length(q);if(rr>CI.z)discard;"+
-  "if(vw.y>YK.x||vw.y<YK.y)discard;if(HO.w>0.0&&distance(vw,HO.xyz)<HO.w)discard;"+
-  "vec3 V=E-vw;float d=length(V);vec3 L=V/max(d,1e-4);vec3 n=normalize(vn);if(dot(n,L)<0.0)n=-n;"+
-  "float df=max(dot(n,L),0.0);float at=1.0/(1.0+d*d/(D0*D0));"+
-  "float s=dot(vw-E,F);vec3 rd=(vw-E)-s*F;float rl=max(length(rd),1e-4);float fr=dot(rd,UP)/rl;"+
-  "float mb=smoothstep(-0.32,-0.66,fr)*RS.z;"+
-  "float rg=0.5+0.5*cos(6.2831853*(s+SE)/RS.x);float ct=smoothstep(0.32,0.82,rg)*(1.0-mb)*RS.y;"+
-  "vec3 b=mix(vec3(0.85,0.48,0.44),vec3(0.97,0.81,0.75),0.68*ct)*(0.93+0.14*rg*(1.0-mb));"+
-  "float th=atan(dot(rd,cross(F,UP)),dot(rd,UP));float st=0.5+0.5*cos(th*30.0);b=mix(b,vec3(0.80,0.41,0.39)*(0.93+0.08*st),mb);"+
-  "b=mix(b,TN.rgb,TN.a);b=mix(b,vec3(0.94,0.85,0.81),RK*step(RUN.x,vw.y)*step(vw.y,RUN.y));"+
-  "vec3 col=b*(0.10+0.90*df)*at+vec3(1.0,0.96,0.93)*pow(df,42.0)*0.50*at;"+
-  "vec3 qa=vw-EA.xyz,qb=vw-EB.xyz;float ta=dot(qa,TA.xyz),tb=dot(qb,TB.xyz);"+
-  "float ea=EA.w>0.0?smoothstep(-EA.w,0.0,ta)*(1.0-smoothstep(0.7*TA.w,TA.w,length(qa-ta*TA.xyz))):0.0;"+
-  "float eb=EB.w>0.0?smoothstep(-EB.w,0.0,tb)*(1.0-smoothstep(0.7*TB.w,TB.w,length(qb-tb*TB.xyz))):0.0;col*=1.0-max(ea,eb);"+
-  "float lv=abs(vw.y-LV.y);\n#ifdef SCD\nfloat ln=1.0-smoothstep(0.55*LV.z,LV.z,lv/max(fwidth(vw.y),1e-5));\n#else\nfloat ln=1.0-smoothstep(LV.x*0.45,LV.x,lv);\n#endif\n"+
-  "col=mix(col,vec3(1.0),LV.w*ln);"+
-  "col*=1.0-0.45*smoothstep(0.72,1.0,rr/CI.z);gl_FragColor=vec4(col,1.0);}";
-var VSQ="attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}";
-var FSQ="precision mediump float;uniform vec4 CI;void main(){if(length(gl_FragCoord.xy-CI.xy)>CI.z)discard;gl_FragColor=vec4(0.0,0.0,0.0,1.0);}";
-function scopeGL(){
-  if(!gl||lost)return false;if(SCOPE.p&&SCOPE.pq)return true;
-  try{var mk=function(vs,fs,at){var p=prog(vs,fs,at);if(p)SCU.forEach(function(n){p.u[n]=gl.getUniformLocation(p,n);});return p;};
-    var fs=gl.getExtension("OES_standard_derivatives")?"#extension GL_OES_standard_derivatives : enable\n#define SCD 1\n"+FSSC:FSSC;
-    SCOPE.p=mk(VSSC,fs,["p","n"]);SCOPE.pw=mk(VSSW,fs,["p","n"]);SCOPE.pq=mk(VSQ,FSQ,["p"]);
-    SCOPE.qb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,SCOPE.qb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-  }catch(e){SCOPE.p=null;SCOPE.pq=null;}
-  return!!(SCOPE.p&&SCOPE.pq);
-}
-function scopeReup(){SCOPE.p=SCOPE.pw=SCOPE.pq=SCOPE.qb=null;}
-/* the camera's matrices, column by column */
-function scPersp(fy,n,f){var t=1/Math.tan(fy/2);return[t,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0];}
-function scLook(e,F,U){var r=[F[1]*U[2]-F[2]*U[1],F[2]*U[0]-F[0]*U[2],F[0]*U[1]-F[1]*U[0]];
-  return[r[0],U[0],-F[0],0,r[1],U[1],-F[1],0,r[2],U[2],-F[2],0,-(r[0]*e[0]+r[1]*e[1]+r[2]*e[2]),-(U[0]*e[0]+U[1]*e[1]+U[2]*e[2]),F[0]*e[0]+F[1]*e[1]+F[2]*e[2],1];}
-function scMul(a,b){var o=new Float32Array(16),i,j,k,s;for(i=0;i<4;i++)for(j=0;j<4;j++){s=0;for(k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;}
-/* which main bronchus the scope goes down: the one a sling or a mass narrows, else the right */
-function scSide(){
-  if(vascOn()&&VASC.kind===1)return VASC.side===0?"R":"L";
-  if(massOn()&&MASS.res&&MASS.res.best&&(MASS.res.best.br==="L"||MASS.res.best.br==="R"))return MASS.res.best.br;
-  return"R";
-}
-function scCen(p){var sx=0,sy=0,n=p.length/2,i;for(i=0;i<p.length;i+=2){sx+=p[i];sy+=p[i+1];}return[sx/n/10,sy/n/10];}
-/* the drawn airway's own cross-sections at each level's height: their middles and areas, kept for each child */
-function scLoops(){
-  var c=S.c;if(!c.scL){var m=c.m,sl=c.d.sl,out=[],k;
-    for(k=m.kmin;k<=m.kmax;k++)out.push(sliceLoops(m.pos,m.idx,sl.Y[k]).filter(function(l){return l.a>0.05;}).map(function(l){return[l.x,sl.Y[k],l.z,l.a];}));
-    c.scL=out;}
-  return c.scL;
-}
-/* one airway followed level by level, top first, through those cross-sections: in the trachea the one nearest the one above; where the
-   airway divides (two of good size near the trachea, close to the carina's height), the one on the asked side (the child's right has the
-   smaller X); then in that bronchus the nearest, until none is near. Side branches and specks are passed by. With mid, the dividing level
-   gives the point between the two bronchi, on the carina: the scope looks at it there, and the tip never goes through it. */
-function scTrack(side,Ytop,mid){
-  var c=S.c,d=c.d,m=c.m,sl=d.sl,D=d.expD||6,LS=scLoops(),out=[],prev=null,pa=0,split=false,k;
-  for(k=m.kmin;k<=m.kmax;k++){
-    if(sl.Y[k]>Ytop)continue;var ref=prev||[sl.X[k],sl.Y[k],sl.Z[k]];
-    var cs=LS[k-m.kmin].map(function(q){return[q[0],q[1],q[2],q[3],Math.hypot(q[0]-ref[0],q[2]-ref[2])];});if(!cs.length)continue;
-    cs.sort(function(a,b){return a[4]-b[4];});
-    var reach=Math.max(4,0.9*D)+Math.abs(sl.Y[k]-ref[1]),best=cs[0];
-    if(!split&&prev&&sl.Y[k]<0.5*D+2){
-      var near=cs.filter(function(q){return q[4]<=reach+0.6*D&&q[3]>=0.15*pa;});
-      if(near.length>1){split=true;
-        var two=near.slice(0,2).sort(function(a,b){return a[0]-b[0];});best=side==="L"?two[1]:two[0];
-        if(mid){out.push({x:(two[0][0]+two[1][0])/2,y:sl.Y[k],z:(two[0][2]+two[1][2])/2,mj:-1,k:k,mid:true});prev=best;pa=best[3];continue;}
-        out.push({x:best[0],y:best[1],z:best[2],mj:-1,k:k});prev=best;pa=best[3];continue;}
-    }
-    if(prev&&best[4]>reach){if(split)break;continue;}
-    out.push({x:best[0],y:best[1],z:best[2],mj:-1,k:k});prev=best;pa=best[3];
-  }
-  out.split=split;return out;
-}
-/* the scope's path, top first, before any move by a mass or vessels: the drawn larynx in the Subglottic tab, then the airway followed down
-   to one main bronchus */
-function scopePath(){
-  var g=simOn()&&SIM.mode==="sgs"&&SIM.g?SIM.g:null,P=[],o={},i;
-  if(g)for(i=0;i<SIM.ly.length;i++){lumAt(g,SIM.ly[i],SIM.p,o);P.push({x:o.cx,y:SIM.ly[i],z:o.cz,mj:i,k:-1});}
-  P=P.concat(scTrack(scSide(),g?g.Yj:1e9,true));
-  P.sort(function(a,b2){return b2.y-a.y;});
-  /* a light smoothing across, so the path turns into a bronchus without a kink */
-  if(P.length>2){var X=P.map(function(p){return p.x;}),Z=P.map(function(p){return p.z;});for(i=1;i<P.length-1;i++){P[i].x=(X[i-1]+2*X[i]+X[i+1])/4;P[i].z=(Z[i-1]+2*Z[i]+Z[i+1])/4;}}
-  return scArc(P);
-}
-/* whether a point is inside the drawn airway: rays from it cross the wall an odd number of times (two of three rays agree); kept per child */
-function scInside(o){
-  var c=S.c,m=c.m,P=m.pos,ix=m.idx,key=Math.round(o[0]*10)+","+Math.round(o[1]*10)+","+Math.round(o[2]*10),dirs=[[0.31,0.77,0.56],[-0.6,0.2,0.77],[0.1,-0.9,0.42]],votes=0,r,i;
-  if(!c.scIn)c.scIn={};if(key in c.scIn)return c.scIn[key];
-  for(r=0;r<3;r++){var d=dirs[r],n=0;
-    for(i=0;i<ix.length;i+=3){var a=ix[i]*3,b=ix[i+1]*3,cc=ix[i+2]*3,e1x=P[b]-P[a],e1y=P[b+1]-P[a+1],e1z=P[b+2]-P[a+2],e2x=P[cc]-P[a],e2y=P[cc+1]-P[a+1],e2z=P[cc+2]-P[a+2],
-      px=d[1]*e2z-d[2]*e2y,py=d[2]*e2x-d[0]*e2z,pz=d[0]*e2y-d[1]*e2x,det=e1x*px+e1y*py+e1z*pz;if(det>-1e-12&&det<1e-12)continue;
-      var inv=1/det,tx=o[0]-P[a],ty=o[1]-P[a+1],tz=o[2]-P[a+2],u=(tx*px+ty*py+tz*pz)*inv;if(u<0||u>1)continue;
-      var qx=ty*e1z-tz*e1y,qy=tz*e1x-tx*e1z,qz=tx*e1y-ty*e1x,v=(d[0]*qx+d[1]*qy+d[2]*qz)*inv;if(v<0||u+v>1)continue;
-      if((e2x*qx+e2y*qy+e2z*qz)*inv>0)n++;}
-    votes+=n%2;}
-  return(c.scIn[key]=votes>=2);
-}
-function scArc(P){var s=0;P.forEach(function(p,j){if(j){var q=P[j-1];s+=Math.sqrt((p.x-q.x)*(p.x-q.x)+(p.y-q.y)*(p.y-q.y)+(p.z-q.z)*(p.z-q.z));}p.s=s;});return P;}
-/* where the drawn airway ends in each main bronchus: the far point of the wall along the way the bronchus runs at its last traced level.
-   Kept for each child; moved with the wall by a mass or vessels. The wall darkens only round that bronchus's own end, so a bronchus that
-   runs straight down does not darken the other one at the same depth. */
-function scEnds(){
-  var c=S.c,d=c.d,m=c.m,D=d.expD||6;
-  if(!c.scE){c.scE=["R","L"].map(function(sd){
-    var tr=scTrack(sd,1e9,false),n=tr.length;if(n<2||!(tr.split||tr[n-1].y<-1))return null;
-    var a=tr[n-1],b=tr[Math.max(0,n-3)],T=scNorm([a.x-b.x,a.y-b.y,a.z-b.z]);if(!T)return null;
-    var pos=m.pos,tmax=0,i;
-    for(i=0;i<pos.length;i+=3){var vx=pos[i]-a.x,vy=pos[i+1]-a.y,vz=pos[i+2]-a.z,tt=vx*T[0]+vy*T[1]+vz*T[2];if(tt<=tmax)continue;
-      var rx=vx-tt*T[0],ry=vy-tt*T[1],rz=vz-tt*T[2];if(rx*rx+ry*ry+rz*rz<1.44*D*D)tmax=tt;}
-    return{p:[a.x+tmax*T[0],a.y+tmax*T[1],a.z+tmax*T[2]],t:T};});}
-  return c.scE.map(function(e){
-    if(!e)return null;if(!(massOn()&&MASS.M))return e;
-    var w=massForward(MASS.M,new Float32Array([e.p[0],e.p[1],e.p[2],e.p[0]-e.t[0],e.p[1]-e.t[1],e.p[2]-e.t[2]]));
-    return{p:[w[0],w[1],w[2]],t:scNorm([w[0]-w[3],w[1]-w[4],w[2]-w[5]])||e.t};});
-}
-function scAt(P,s){if(s<=P[0].s)return[P[0].x,P[0].y,P[0].z];for(var i=1;i<P.length;i++)if(P[i].s>=s){var a=P[i-1],b=P[i],t=(s-a.s)/Math.max(b.s-a.s,1e-6);return[a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,a.z+(b.z-a.z)*t];}var z=P[P.length-1];return[z.x,z.y,z.z];}
-function scNorm(v){var l=Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);return l>1e-6?[v[0]/l,v[1]/l,v[2]/l]:null;}
-/* the tip of the scope: a little over one and a half airway widths back up the airway from the level, looking at it, the front of the child up.
-   In a bronchus the tip stays in the trachea just above the carina, or well inside the bronchus, and looks along it; at the dividing level
-   it looks at the carina. */
-function scopeCam(){
-  if(!S.c)return null;var A=scopePath();if(A.length<2)return null;
-  var d=S.c.d,D=d.expD||6,cur=-1,im=-1,i,Yl=S.mj>=0&&SIM.ly.length?SIM.ly[S.mj]:d.sl.Y[S.k];
-  for(i=0;i<A.length;i++){if(A[i].mid)im=i;if(cur<0&&((S.mj>=0&&A[i].mj===S.mj)||(S.mj<0&&A[i].k===S.k)))cur=i;}
-  if(cur<0){var bd=1e9;for(i=0;i<A.length;i++){var q=Math.abs(A[i].y-Yl);if(q<bd){bd=q;cur=i;}}}
-  var lv=A[cur],inBr=im>=0&&cur>im,P=scArc(A.filter(function(p){return!p.mid;})),jT=im>0?im-1:-1;
-  var back=clamp(1.6*D,6,22),end=P[P.length-1].s,sT,sE,e,t;
-  if(lv.mid&&jT<0){sT=back;sE=0;e=[lv.x,lv.y+back,lv.z];t=[lv.x,lv.y,lv.z];}
-  else if(lv.mid){var a=P[jT];sT=a.s+Math.sqrt((lv.x-a.x)*(lv.x-a.x)+(lv.y-a.y)*(lv.y-a.y)+(lv.z-a.z)*(lv.z-a.z));sE=Math.min(a.s,Math.max(0,sT-back));e=scAt(P,sE);t=[lv.x,lv.y,lv.z];}
-  else if(inBr){var s0=jT>=0?P[jT].s:0,gi;sT=lv.s;sE=Math.max(s0,sT-back);
-    for(gi=0;gi<80&&sE<sT-1&&!scInside(scAt(P,sE));gi++)sE=Math.min(sT-1,sE+0.5);
-    if(!scInside(scAt(P,sE)))sE=s0;e=scAt(P,sE);t=scAt(P,Math.min(end,sT+1.2*D));}
-  else{sT=lv.s;sE=Math.max(0,sT-back);e=scAt(P,sE);t=[lv.x,lv.y,lv.z];}
-  if(sT-sE<2)t=scAt(P,Math.min(end,sE+Math.max(6,D)));
-  if(massOn()&&MASS.M){var w=massForward(MASS.M,new Float32Array([e[0],e[1],e[2],t[0],t[1],t[2]]));e=[w[0],w[1],w[2]];t=[w[3],w[4],w[5]];}
-  var F=scNorm([t[0]-e[0],t[1]-e[1],t[2]-e[2]])||[0,-1,0];
-  var U=[0,0,1],dp=F[2];U=scNorm([-dp*F[0],-dp*F[1],1-dp*F[2]]);
-  if(!U){dp=F[1];U=scNorm([-dp*F[0],1-dp*F[1],-dp*F[2]])||[0,1,0];}
-  return{e:e,F:F,U:U,sE:sE,D:D,Y:Yl,side:scSide(),level:cur,n:A.length};
-}
-/* drawn over the 3D picture, inside the circle only */
-function scopeDraw(lcx,lcy,LR){
-  if(!SCOPE.on||!S.c||!scopeGL())return;
-  var cam=scopeCam();SCOPE.cam=cam;if(!cam)return;
-  var k=cv.width/L.W,cx=lcx*k,cy=cv.height-lcy*k,r=LR*k,x0=Math.max(0,Math.floor(cx-r)),y0=Math.max(0,Math.floor(cy-r)),x1=Math.min(cv.width,Math.ceil(cx+r)),y1=Math.min(cv.height,Math.ceil(cy+r));
-  if(x1-x0<4||y1-y0<4)return;
-  var c=S.c,m=c.m,g=simOn()&&SIM.mode==="sgs"&&SIM.g?SIM.g:null,mo=massOn()&&!!MASS.M,D=cam.D;
-  var mesh=function(P,pb,nb,ib,count){gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
-    gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);};
-  gl.enable(gl.SCISSOR_TEST);gl.scissor(x0,y0,x1-x0,y1-y0);gl.viewport(Math.round(cx-r),Math.round(cy-r),Math.round(2*r),Math.round(2*r));
-  gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.depthMask(true);gl.colorMask(true,true,true,true);
-  gl.useProgram(SCOPE.pq);gl.uniform4f(SCOPE.pq.u.CI,cx,cy,r,0);gl.bindBuffer(gl.ARRAY_BUFFER,SCOPE.qb);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-  gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-  var PV=scMul(scPersp(SCOPE.fov,0.2,300),scLook(cam.e,cam.F,cam.U)),ends=scEnds();
-  var set=function(P){gl.useProgram(P);gl.uniformMatrix4fv(P.u.PV,false,PV);gl.uniform3fv(P.u.E,cam.e);gl.uniform3fv(P.u.F,cam.F);gl.uniform3fv(P.u.UP,cam.U);
-    gl.uniform4f(P.u.CI,cx,cy,r-0.5,0);gl.uniform4f(P.u.RS,clamp(0.32*D+1.2,2.5,5.5),1,1,0);gl.uniform1f(P.u.D0,1.6*D);gl.uniform4f(P.u.LV,clamp(0.035*D,0.18,0.45),cam.Y,0.9*k,0.5);
-    gl.uniform1f(P.u.SE,cam.sE);gl.uniform4f(P.u.TN,0,0,0,0);gl.uniform4f(P.u.YK,1e6,-1e6,0,0);gl.uniform4f(P.u.HO,0,0,0,0);gl.uniform2f(P.u.RUN,1e6,-1e6);gl.uniform1f(P.u.RK,0);
-    [[P.u.EA,P.u.TA,ends[0]],[P.u.EB,P.u.TB,ends[1]]].forEach(function(q){if(q[2]){gl.uniform4f(q[0],q[2].p[0],q[2].p[1],q[2].p[2],0.7*D);gl.uniform4f(q[1],q[2].t[0],q[2].t[1],q[2].t[2],0.9*D);}else gl.uniform4f(q[0],0,0,0,0);});};
-  var P0=mo&&SCOPE.pw?SCOPE.pw:SCOPE.p;set(P0);if(P0===SCOPE.pw)massUniforms(P0);
-  if(fistLive()&&FIST.geo&&FIST.geo.M){var FG=FIST.geo;gl.uniform4f(P0.u.HO,FG.M[0],FG.M[1],FG.M[2],FG.w/2+0.3);}
-  if(g)gl.uniform4f(P0.u.YK,g.Yj,-1e6,0,0);
-  mesh(P0,B.mp,B.mn,B.mi,m.idx.length);
-  /* the fistula: through its opening in the back wall the tract and the oesophagus behind it, in the same light */
-  if(fistLive()&&FIST.xn&&B.fp){var P2=SCOPE.p;set(P2);gl.uniform4f(P2.u.TN,0.86,0.58,0.52,0.35);gl.uniform4f(P2.u.RS,clamp(0.32*D+1.2,2.5,5.5),0,0,0);mesh(P2,B.fp,B.fn,B.fi,FIST.xn);}
-  if(g&&SIM.mesh){var P1=SCOPE.p;set(P1);gl.uniform4f(P1.u.YK,g.Yvc+0.22*g.s,-1e6,0,0);gl.uniform2f(P1.u.RUN,g.Yco-0.06*g.s,g.Yco+0.38*g.s);gl.uniform1f(P1.u.RK,smooth01(SIM.p/0.2));
-    mesh(P1,B.gp,B.gn,B.gi,SIM.mesh.idx.length);
-    if(SIM.cords){gl.uniform4f(P1.u.TN,0.95,0.92,0.86,0.85);gl.uniform1f(P1.u.RK,0);mesh(P1,B.vp,B.vn,B.vi,SIM.cords.idx.length);}}
-  gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,cv.width,cv.height);
-}
-/* the Scope button at the foot of the circle, inside a simulation only: there it shows the case as it would look down the scope. Leaving the
-   simulation, or Test yourself (which reads the scan alone), turns it off. With no 3D there is no scope; while the 3D is lost the scan shows
-   and the choice is kept */
-function scopePlace(lcy){
-  var inSim=SIM.on&&!TEST.on;
-  if(!inSim&&SCOPE.on){SCOPE.on=false;scp.setAttribute("aria-pressed","false");}
-  var can=!!gl&&!lost&&!!S.c&&!g2&&inSim;scp.hidden=!can;loupe.classList.toggle("scope",SCOPE.on&&can);if(!can)return;
-  /* in a small circle the button is smaller and as low as its round ends allow, so it stays off the airway in the cut; its tap area keeps its size, above it */
-  var u=L.u,R=L.LR,k=clamp(R/100,0.72,1);scp.style.setProperty("--sk",k.toFixed(3));
-  var face=scp.firstElementChild,w=scp.offsetWidth||64*u,h=scp.offsetHeight||44*u,fw=face.offsetWidth||60*u*k,fh=face.offsetHeight||32*u*k;
-  var hw=Math.max(0,(fw-fh)/2),need=R-1.5-fh/2,reach=need>hw?Math.sqrt(need*need-hw*hw):0,b=Math.max(8*u*k,R-fh/2-reach);
-  scp.style.left=(L.lcx-w/2)+"px";scp.style.top=(lcy+R-b-h)+"px";
-  if(SCOPE.on)scopeDraw(L.lcx,lcy,L.LR);
-}
-function scopeSet(on){
-  SCOPE.on=!!on;scp.setAttribute("aria-pressed",SCOPE.on?"true":"false");loupe.classList.toggle("scope",SCOPE.on);redraw();
-}
-scp.addEventListener("click",function(){scopeSet(!SCOPE.on);});
-scp.addEventListener("pointerdown",function(e){e.stopPropagation();});
-/* SCOPE-PAGE-END */
 
 /* CT-PAGE-BEGIN */
 /* ---------------- the CT: the child's own axial slice at the level, with the 3D ---------------- */
