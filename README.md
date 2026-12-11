@@ -8,10 +8,11 @@ Not part of the website. This branch only holds the scripts that prepare the CT 
 - `ct-mode/pack_ct.py` checks every child against the app's data (the app's cut-outs, the airway outline, the experts' lung outlines, left and right, front and back, the level), takes the table and anything else outside the child out of the pictures, and writes one WebP sheet per child plus `ct-index.json`. A child that fails a check is left out and listed in `qc.json`.
 - `ct-mode/ctlib.py`, `ct-mode/experts.py`, `ct-mode/appdata.py` are the parts `pack_ct.py` uses: the mask of the child, the experts' body outline, the readers for the app's files.
 - `ct-mode/apply_ct.py` adds the CT view to the app's `index.html`. Every change is a named replacement that must match exactly once, so it stops if the page has changed.
+- `ct-mode/remove_scope.py` takes the Scope view out of the page (the button inside simulations, its styles, its code and its section in the About sheet). Added on 11 December 2026 at Dr Sivasankara's word: the drawn view was not a realistic view down a scope.
 - `ct-mode/make_preview.py` makes the preview page that stands beside the live app.
-- `ct-mode/build_site.sh` runs the two together into a copy of the site.
+- `ct-mode/build_site.sh` runs the three together into a copy of the site.
 - `ct-mode/sheets.py` makes contact sheets of the finished pictures for checking by eye.
-- `ct-mode/tests/` holds the browser tests (existing modes before and after, the level in motion, links, the offline worker, a spot check on the page).
+- `ct-mode/tests/` holds the browser tests (existing modes before and after, the level in motion, links, the offline worker, a spot check on the page). `tests/scope.js` belongs to the page as it was with Scope and no longer applies once Scope is out.
 
 ## The run of 11 December 2026
 
