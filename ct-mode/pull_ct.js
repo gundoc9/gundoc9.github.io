@@ -21,7 +21,7 @@
   const MAXPX = 512, QUAL = 0.93, GCOLS = 6, MARGIN_MM = 5;
   const prev = window.__run;
   if (prev && prev.state === 'running') { window.__installed = 'still running, nothing changed'; return; }
-  const R = window.__run = { v: 7, state: 'idle', i: 0, order: [], done: [], log: [], pieces: [], pieceBytes: 0, nOk: 0, nErr: 0, live: 0, t0: 0, cur: {}, stop: false, keep: {}, keepIds: null, part: null, recs: [] };
+  const R = window.__run = { v: 8, state: 'idle', i: 0, order: [], done: [], log: [], pieces: [], pieceBytes: 0, nOk: 0, nErr: 0, live: 0, t0: 0, cur: {}, stop: false, keep: {}, keepIds: null, part: null, recs: [] };
   const say = s => { R.log.push(Math.round((Date.now() - (R.t0 || Date.now())) / 1000) + 's ' + s); if (R.log.length > 600) R.log.shift(); };
   const u16 = (b, p) => b[p] | (b[p + 1] << 8);
   const u32 = (b, p) => (b[p] | (b[p + 1] << 8) | (b[p + 2] << 16) | (b[p + 3] << 24)) >>> 0;
@@ -253,7 +253,7 @@
   }
 
   /* ---------- where the app's cut-outs lie in the scan ---------- */
-  function register(V, A, i0, i1, log) {
+  function coarse(V, A, i0, i1) {
     const d = A.d, sl = d.sl, n = A.n, F = A.F, Y = sl.Y;
     let kA = 0; for (let k = 1; k < n; k++) if (Math.abs(Y[k]) < Math.abs(Y[kA])) kA = k;
     const hasC = k => sl.c[k] && sl.c[k].length > 0;
@@ -289,7 +289,11 @@
     }
     cands.sort((a, b) => b.ncc - a.ncc);
     const top = []; for (const c of cands) { if (top.every(t => Math.abs(t.i - c.i) > 2 * stepC)) top.push(c); if (top.length === 3) break; }
-    // fine: several cut-outs together, the height in steps down to an eighth of a millimetre, the place to a fraction of a pixel
+    return { kA, anchors, cs, top };
+  }
+  // fine: several cut-outs together, the height in steps down to a sixteenth of a millimetre, the place to a fraction of a pixel
+  function fine(V, A, C) {
+    const d = A.d, sl = d.sl, n = A.n, F = A.F, Y = sl.Y, kA = C.kA, anchors = C.anchors, top = C.top, cs = C.cs;
     const fit = (t0) => {
       let zc = V.zs[t0.i] - Y[kA], x0 = t0.x - sl.X[kA], y0 = t0.y + sl.Z[kA], score = -2;
       const pass = (nres, mrg, dzs) => {
@@ -415,7 +419,10 @@
     const i0 = Math.max(0, f - Math.round(60 / dz)), i1 = Math.min(n, f + Math.round(0.6 * (l - f + 1)) + Math.round(10 / dz));
     slot.step = 'match';
     for (let i = 0; i < n; i++) { const S = sl[i]; if (i >= i0 && i < i1) { if (!S.px) { const b = await inflate(z, S.e); S.px = pixels(b, dicom(b)); } } else S.px = null; }
-    const V = Vol(sl, first), reg = register(V, A, i0, i1);
+    const V = Vol(sl, first), C = coarse(V, A, i0, i1), YY = A.d.sl.Y, pad = 3 * Math.max(dz, 1) + 4;
+    // the fine fit reads every level of each candidate: bring in the slices they reach
+    for (let i = 0; i < n; i++) { const S = sl[i]; if (S.px) continue; if (C.top.some(t => { const zc = sl[t.i].z - YY[C.kA]; return S.z <= zc + YY[0] + pad && S.z >= zc + YY[A.n - 1] - pad; })) { const b = await inflate(z, S.e); S.px = pixels(b, dicom(b)); } }
+    const reg = fine(V, A, C);
     // the levels may reach above the search's part: bring in every slice they need
     const zHi = reg.zc + A.d.sl.Y[0] + 2 * Math.max(dz, 1), zLo = reg.zc + A.d.sl.Y[A.n - 1] - 2 * Math.max(dz, 1);
     for (let i = 0; i < n; i++) { const S = sl[i]; if (S.z <= zHi && S.z >= zLo) { if (!S.px) { const b = await inflate(z, S.e); S.px = pixels(b, dicom(b)); } } else S.px = null; }
