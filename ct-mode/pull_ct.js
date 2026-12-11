@@ -21,7 +21,7 @@
   const MAXPX = 512, QUAL = 0.93, GCOLS = 6, MARGIN_MM = 5;
   const prev = window.__run;
   if (prev && prev.state === 'running') { window.__installed = 'still running, nothing changed'; return; }
-  const R = window.__run = { v: 8, state: 'idle', i: 0, order: [], done: [], log: [], pieces: [], pieceBytes: 0, nOk: 0, nErr: 0, live: 0, t0: 0, cur: {}, stop: false, keep: {}, keepIds: null, part: null, recs: [] };
+  const R = window.__run = { v: 9, state: 'idle', i: 0, order: [], done: [], log: [], pieces: [], pieceBytes: 0, nOk: 0, nErr: 0, live: 0, t0: 0, cur: {}, stop: false, keep: {}, keepIds: null, part: null, recs: [] };
   const say = s => { R.log.push(Math.round((Date.now() - (R.t0 || Date.now())) / 1000) + 's ' + s); if (R.log.length > 600) R.log.shift(); };
   const u16 = (b, p) => b[p] | (b[p + 1] << 8);
   const u32 = (b, p) => (b[p] | (b[p + 1] << 8) | (b[p + 2] << 16) | (b[p + 3] << 24)) >>> 0;
@@ -145,9 +145,9 @@
   };
 
   /* ---------- tone curves ---------- */
-  // the app's own grey scale for its CT pictures: air black, lung dark grey, soft tissue mid to light grey, bone white
+  // the app's own grey scale for its CT pictures, measured from them: one straight ramp from -1000 HU (black) to +500 HU (white)
   const lin = (v, xs, ys) => { if (v <= xs[0]) return ys[0]; for (let i = 1; i < xs.length; i++) if (v <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (v - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[ys.length - 1]; };
-  const appTone = hu => lin(hu, [-1000, -200, 300, 1200], [0, 0.34 * 255, 0.94 * 255, 255]);
+  const appTone = hu => lin(hu, [-1000, 500], [0, 255]);
   // the grey scale the slices travel in: finer steps than the app's in the lung and soft-tissue ranges, so the final one can still be chosen afterwards
   const TX = [-1024, -200, 300, 1200], TY = [0, 110, 240, 255];
   const travelTone = hu => lin(hu, TX, TY);
@@ -431,7 +431,7 @@
     const blob = await G.cn.convertToBlob({ type: 'image/webp', quality: QUAL });
     const srt = reg.ncc.slice().sort((a, b) => a - b);
     Object.assign(rec, { status: 'ok', zc: +reg.zc.toFixed(3), x0: +reg.x0.toFixed(3), y0: +reg.y0.toFixed(3), score: +reg.score.toFixed(4), ncc: reg.ncc, nccMin: srt[0], nccMed: srt[srt.length >> 1], kA: reg.kA, anchors: reg.anchors, tried: reg.tried,
-      W: G.W, H: G.H, mm: +G.mm.toFixed(5), X0: +G.X0.toFixed(3), Z0: +G.Z0.toFixed(3), gcols: G.cols, grows: G.rows, cover: G.cover, reach: +G.reach.toFixed(3), torso: G.torso, fx: V.fx ? 1 : 0, fy: V.fy ? 1 : 0, kb: Math.round(blob.size / 1024), tAll: Math.round((Date.now() - t1) / 1000) });
+      tone: [TX, TY], qual: QUAL, W: G.W, H: G.H, mm: +G.mm.toFixed(5), X0: +G.X0.toFixed(3), Z0: +G.Z0.toFixed(3), gcols: G.cols, grows: G.rows, cover: G.cover, reach: +G.reach.toFixed(3), torso: G.torso, fx: V.fx ? 1 : 0, fy: V.fy ? 1 : 0, kb: Math.round(blob.size / 1024), tAll: Math.round((Date.now() - t1) / 1000) });
     rec.blob = blob;
     if (R.keepIds && R.keepIds.indexOf(id) >= 0) R.keep[id] = { rec, cn: G.cn, A };
     return rec;
