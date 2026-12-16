@@ -36,6 +36,7 @@ I have worked as an anaesthetist in the UK and Saudi Arabia for more than twenty
 
 ## Writing
 
+- [GitHub for clinicians who don't code](https://ganeshsivasankara.substack.com/p/github-for-clinicians-who-dont-code): Substack, 16 December 2026. What the green squares on my profile mean, and how a folder becomes a website.
 - [Children's airways in 3D: the build](https://ganeshsivasankara.substack.com/p/childrens-airways-in-3d-the-build): Substack, 10 December 2026. Where AI got it wrong.
 - [44 tools clinicians built between cases](https://ganeshsivasankara.substack.com/p/44-tools-clinicians-built-between): Substack, 9 December 2026. How Built Between Cases came about, and what’s missing from it.
 - [Pushing It](https://ganeshsivasankara.substack.com/p/pushing-it): Substack, 18 November 2026. The smallest syringe exerts the most pressure.
