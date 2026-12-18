@@ -3326,7 +3326,7 @@ function showOpening(){
   if(opening)return;
   closeSheet($("about"));if(SIM.on)simExit();
   chestDrop();ctDrop();
-  stopIntro();easing++;S.yaw=0;swayT=0;opening=true;body.classList.add("opening");
+  stopIntro();easing++;S.yaw=0;swayT=0;opening=true;listSeen=false;body.classList.add("opening");
   OPN.classList.remove("go");if(!reduce)OPN.classList.add("dip");
   openSheet(OPN,cv);OPN.focus({preventScroll:true});layout();sway();
   /* back where the tool began: the child it opens with */
@@ -3337,9 +3337,12 @@ function showOpening(){
 $("oagain").addEventListener("click",showOpening);
 info.addEventListener("click",function(){openSheet($("about"),info);});
 $("hib").addEventListener("click",function(){openSheet($("hui"),$("hib"));});
+/* the list opens at its top the first time, so that what it holds shows from the start: the narrowed airways, the lymphoma scans, then the
+   ages. After that it opens at the child on screen */
+var listSeen=false;
 who.addEventListener("click",function(){
   if(S.failed){choose(S.want);return;}
-  openSheet($("list"),who);var cur=$("rows").querySelector('[aria-current="true"]');if(cur)cur.scrollIntoView({block:"center"});
+  openSheet($("list"),who);var cur=$("rows").querySelector('[aria-current="true"]');if(cur&&listSeen)cur.scrollIntoView({block:"center"});listSeen=true;
 });
 $("prev").addEventListener("click",function(){choose(base()-1);});
 $("next").addEventListener("click",function(){choose(base()+1);});
