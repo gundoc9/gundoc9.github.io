@@ -13,6 +13,13 @@ self.addEventListener("install", function (e) {
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
     return Promise.all(ks.filter(function (k) { return k.indexOf("ca-shell-") === 0 && k !== SHELL; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () {
+    /* the chest files moved to data/chest2/ when they gained the great vessels: the phone's copies of the old ones go */
+    return caches.open(DATA).then(function (c) {
+      return c.keys().then(function (ks) {
+        return Promise.all(ks.filter(function (r) { return /\/data\/chest\d+\.js$/.test(new URL(r.url).pathname); }).map(function (r) { return c.delete(r); }));
+      });
+    });
   }).then(function () { return self.clients.claim(); }));
 });
 

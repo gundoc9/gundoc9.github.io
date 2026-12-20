@@ -322,12 +322,13 @@ body.czm #ctv{cursor:zoom-out}
 <p>Each airway was traced by computer code, and every trace of the 189 children was then checked against its scan by Dr Ganesh Sivasankara, Consultant Anaesthetist.</p>
 <p>For teaching only. These scans have no radiologist's report behind them, and nothing here is for clinical use.</p>
 <h3>The whole chest</h3>
-<p>Chest draws the picture back to show the child's own lungs, heart, oesophagus and bones round the airway, with the liver, stomach and spleen below them. Tap a structure to light it and see its name. A second tap in the same place goes on to the structure behind it or in front of it. Tap clear of the structures to let it go. The picture opens on the airway and the heart; pinch to draw it in or out as far as the whole ribcage, or tap twice to go between the two.</p>
-<p>The structures are built from the expert organ outlines published with the scans (Jordan and colleagues, Med Phys 2022;49:3523-3528). The scans carry no outline of the great vessels, so none are drawn. Where a lung outline took in the trachea and bronchi, that part was taken out. The outlines stop a little above the lungs and a little below them, and the picture fades out there. A structure with no outline in a child's scan is not drawn for that child.</p>
-<p>With Chest on, Simulate draws its case inside the chest. A simulated mass moves the child's own heart, lungs and oesophagus aside by the same rule that moves the airway. The fistula and the vessels are drawn among the child's own organs, each in its place from front to back, so the heart covers the oesophagus behind it. Their drawn oesophagus follows the child's own, along the expert outline, as far down as that outline goes. On a phone the panel's words make way for the picture; tap Chest again to read them. Test yourself always uses the scan's pictures.</p>
+<p>Chest draws the picture back to show the child's own lungs, heart, great vessels, oesophagus and bones round the airway, with the liver, stomach and spleen below them. Tap a structure to light it and see its name. A second tap in the same place goes on to the structure behind it or in front of it. Tap clear of the structures to let it go. The picture opens on the airway and the heart; pinch to draw it in or out as far as the whole ribcage, or tap twice to go between the two.</p>
+<p>The structures are built from the expert organ outlines published with the scans (Jordan and colleagues, Med Phys 2022;49:3523-3528). Where a lung outline took in the trachea and bronchi, that part was taken out. The outlines stop a little above the lungs and a little below them, and the picture fades out there. A structure with no outline in a child's scan is not drawn for that child.</p>
+<p>The expert outlines have no great vessels, so the aorta and its arch branches, the superior vena cava with the brachiocephalic veins, and the pulmonary artery were traced by TotalSegmentator, an openly published tool for tracing CT scans (Wasserthal and colleagues, Radiol Artif Intell 2023;5:e230024). The tool's current version has no separate pulmonary artery, so the artery was separated from the tool's heart by its tube-like shape. Where a tracing broke a vessel in two, the gap was closed with a short straight tube, and where a vessel could not be traced properly it is not drawn for that child. The expert heart outline ends in a level cut at its top, so the top was reshaped toward the tool's heart and rounded off where the vessels leave it.</p>
+<p>With Chest on, Simulate draws its case inside the chest. A simulated mass moves the child's own heart, great vessels, lungs and oesophagus aside by the same rule that moves the airway. The fistula and the vessels are drawn among the child's own organs, each in its place from front to back, so the heart covers the oesophagus behind it. With a simulated double arch or sling, the child's own great vessels are not drawn. Their drawn oesophagus follows the child's own, along the expert outline, as far down as that outline goes. On a phone the panel's words make way for the picture; tap Chest again to read them. Test yourself always uses the scan's pictures.</p>
 <h3>The CT slices</h3>
 <p>CT, in the row with Chest, puts the child's own axial slice with the 3D: under it on a phone held upright, beside it on a wider screen. Drag up and down on either one to move the level. Tap the slice to zoom in on the airway, and tap it again to zoom back out. The line across the 3D marks the level of the slice. The slice is seen from below with the front of the child at the top, and R marks the child's right.</p>
-<p>The outline on the slice is the airway's trace at that level, the trace the 3D is built from. Nothing else on the slice is outlined. Labels names the trachea, the carina and the main bronchi, and the oesophagus where the experts' outline gives its place. The scans carry no outline of the great vessels, so none are named.</p>
+<p>The outline on the slice is the airway's trace at that level, the trace the 3D is built from. Nothing else on the slice is outlined. Labels names the trachea, the carina and the main bronchi, and the oesophagus where the experts' outline gives its place. The experts' outlines have no great vessels, so none are named on the slices.</p>
 <p>There is one slice for each level of the airway, from the top of the airway shown to about a centimetre below the carina. Each is made from the scan's own slices at that height, cropped to the trunk, with the scanner's table taken out. One grey scale serves the airway, the lungs and the mediastinum: air is black, lung is dark grey, bone is white. While the level moves, the two nearest slices are blended. CT is not offered inside a simulation, because the scan shows the child's own airway.</p>
 <p>CT: Pediatric-CT-SEG, Jordan et al., The Cancer Imaging Archive, CC BY 4.0 (<a href="https://doi.org/10.7937/TCIA.X0H0-1706" target="_blank" rel="noopener">doi.org/10.7937/TCIA.X0H0-1706</a>).</p>
 <h3 id="ab-lym">Three children with lymphoma</h3>
@@ -2509,7 +2510,7 @@ function testGive(ans){
 /* CHEST-PAGE-BEGIN */
 /* ---------------- the whole chest: the child's own lungs, heart, oesophagus and bones round the airway ---------------- */
 /* The public scans come with organ outlines. For each child they arrive as one picture of labelled slices, already in the tool's own
-   frame, two children to a file (data/chestNN.js). The page turns each structure into a surface (surface nets, then smoothing), one structure at a time so the
+   frame, two children to a file (data/chest2/NN.js). The page turns each structure into a surface (surface nets, then smoothing), one structure at a time so the
    picture never stalls, and draws them as glass round the airway. A tap names a structure and lights it. */
 var CORG=[null,
   {k:"body",nm:"",co:[0.62,0.74,0.86],al:[0.015,0.36,2.2,0.0],s:3,thr:128,it:10,ns:2,b2:1},
@@ -2520,27 +2521,29 @@ var CORG=[null,
   {k:"lungR",nm:"Right lung",co:[0.58,0.72,0.86],al:[0.13,0.50,1.8,0.12],s:2,thr:128,it:5,ns:2},
   {k:"lungL",nm:"Left lung",co:[0.58,0.72,0.86],al:[0.13,0.50,1.8,0.12],s:2,thr:128,it:5,ns:2},
   {k:"heart",nm:"Heart",co:[0.80,0.22,0.30],al:[0.66,0.32,1.4,0.16],s:2,thr:128,it:6,ns:2,b2:1},
-  null,   /* 9: thymus, outlined in the set, not drawn */
+  {k:"branches",nm:"Arch branches",co:[1.10,0.58,0.84],al:[0.60,0.34,1.4,0.22],s:1,thr:84,it:3,ns:1},
   {k:"oes",nm:"Oesophagus",co:[0.84,0.64,0.45],al:[0.40,0.40,1.4,0.12],s:1,thr:128,it:5,ns:2},
-  null    /* 11: spinal canal, outlined in the set, not drawn */
+  {k:"aorta",nm:"Aorta",co:[1.04,0.30,0.72],al:[0.60,0.34,1.4,0.22],s:1,thr:84,it:3,ns:1},
+  {k:"pa",nm:"Pulmonary artery",co:[0.46,0.50,1.30],al:[0.60,0.34,1.4,0.22],s:1,thr:84,it:3,ns:1},
+  {k:"veins",nm:"SVC and brachiocephalic veins",co:[0.60,0.32,1.00],al:[0.60,0.34,1.4,0.22],s:1,thr:84,it:3,ns:1}
 ];
-var CAIR=12,CNAME_AIR="Airway";
+var CAIR=20,CNAME_AIR="Airway";
 /* the order the surfaces are made in. Where several structures lie under a tap: the airway first, then the nearest of the organs, then a lung, then the bones */
-var CBUILD=[8,10,6,7,2,3,4,5,1],CRANK={12:0,10:1,8:1,4:1,5:1,3:1,6:2,7:2,2:3};
+var CBUILD=[8,11,12,13,9,10,6,7,2,3,4,5,1],CRANK={20:0,11:1,12:1,13:1,9:1,10:1,8:1,4:1,5:1,3:1,6:2,7:2,2:3};
 /* the three children with lymphoma have a table of their own: the lymphoma as the dataset outlines it in the heart's place, its small
    separate parts (built at full detail, so that they are not smoothed away) in the thymus's, and fluid, found by its density, in the liver's */
 var CORG_A=CORG,CBUILD_A=CBUILD,CRANK_A=CRANK,CORG_L=CORG.slice();
 CORG_L[3]={k:"fluid",nm:"Fluid",co:[0.30,0.82,0.78],al:[0.40,0.40,1.6,0.16],s:1,thr:128,it:5,ns:2};
 CORG_L[8]={k:"heart",nm:"Lymphoma",co:[1.55,1.02,0.18],al:[0.70,0.28,1.4,0.24],s:2,thr:128,it:6,ns:2,b2:1};
 CORG_L[9]={k:"nodes",nm:"Lymphoma",co:[1.55,1.02,0.18],al:[0.70,0.28,1.4,0.24],s:1,thr:128,it:3,ns:1};
-var CBUILD_L=[8,9,10,6,7,2,3,4,5,1],CRANK_L={12:0,10:1,8:1,9:1,4:1,5:1,3:1,6:2,7:2,2:3};
+var CBUILD_L=[8,9,10,6,7,2,3,4,5,1],CRANK_L={20:0,10:1,8:1,9:1,4:1,5:1,3:1,6:2,7:2,2:3};
 /* the children with a ring or a sling: the aorta in the stomach's place and the pulmonary artery in the spleen's, built at full detail so that a small
    arch is kept, and the heart as glass so that it does not hide them */
 var CORG_V=CORG_A.slice();
 CORG_V[4]={k:"aorta",nm:"Aorta",co:[1.04,0.30,0.72],al:[0.60,0.34,1.4,0.22],s:1,thr:128,it:3,ns:1};
 CORG_V[5]={k:"pa",nm:"Pulmonary artery",co:[0.46,0.50,1.30],al:[0.60,0.34,1.4,0.22],s:1,thr:128,it:3,ns:1};
 CORG_V[8]={k:"heart",nm:"Heart",co:[0.66,0.34,0.38],al:[0.20,0.42,1.6,0.08],s:2,thr:128,it:6,ns:2,b2:1};
-var CBUILD_V=[4,5,8,6,7,1],CRANK_V={12:0,4:1,5:1,10:1,8:2,3:2,9:2,6:3,7:3,2:4};
+var CBUILD_V=[4,5,8,6,7,1],CRANK_V={20:0,4:1,5:1,10:1,8:2,3:2,9:2,6:3,7:3,2:4};
 function orgSet(lym,vas){CORG=vas?CORG_V:lym?CORG_L:CORG_A;CBUILD=vas?CBUILD_V:lym?CBUILD_L:CBUILD_A;CRANK=vas?CRANK_V:lym?CRANK_L:CRANK_A;}
 var CST={on:false,vis:0,id:null,st:"",c:null,lab:null,org:{},queue:[],sel:0,selP:null,zoom:null,raf:0,last:0,glset:false,ext:null,box:null,tapXY:null,flip:false};
 var PO=null,chb=$("chb"),olab=$("olab");
@@ -2595,7 +2598,7 @@ function chestLoad(id){
   if(g===null||g===undefined){bad();return;}
   window.CHESTP={};
   var sc=document.createElement("script"),done=function(f){return function(){sc.onload=sc.onerror=null;if(sc.parentNode)sc.parentNode.removeChild(sc);f();};};
-  sc.onload=done(have);sc.onerror=done(bad);sc.src="data/chest"+(g<10?"0":"")+g+".js";document.head.appendChild(sc);
+  sc.onload=done(have);sc.onerror=done(bad);sc.src="data/chest2/"+(g<10?"0":"")+g+".js";document.head.appendChild(sc);
 }
 /* the labelled slices, read back out of their picture a row of slices at a time */
 function chestDecode(im,C){
@@ -2762,6 +2765,9 @@ function chestLabel(){
   var id=CST.sel;if(!id||!chestPlain()){if(!olab.classList.contains("msg")||!chestOn())olab.hidden=true;return;}
   var co=id===CAIR?CC:CORG[id].co;olab.firstChild.style.background="rgb("+Math.round(co[0]*255)+","+Math.round(co[1]*255)+","+Math.round(co[2]*255)+")";
   olab.classList.remove("msg");olab.lastChild.textContent=id===CAIR?CNAME_AIR:CORG[id].nm;olab.hidden=false;
+  /* a long name is set smaller so that it stays on the screen */
+  olab.style.fontSize="";var bx=olab.getBoundingClientRect(),room=window.innerWidth-bx.left-10;
+  if(bx.width>room&&room>0)olab.style.fontSize=(parseFloat(getComputedStyle(olab).fontSize)*room/bx.width)+"px";
 }
 function chestSelect(id,P){CST.sel=id;CST.selP=id?P:null;if(id)CST.named=true;chestLabel();chestNote();chestRun();}
 /* what lies under a tap: every shown structure the line of sight passes through, nearest first */
@@ -2852,7 +2858,8 @@ function chestLayout(W,H,I,u,rowB,side,chipW,chipH,pr,ir,bot,topX){
    through the glass again ("pm" plain, "mm" moved by a mass or a vessel, "pg" cut open for the fistula, "" none). */
 function chestDraw(R,M,Y1,c,s,mesh,under,air){
   if(!PO||CST.vis<=0.004)return;var smd=under?SIM.mode:"",warp=under&&smd==="mass"&&massOn()&&!!MASS.M&&!!POM,own=smd==="fist"&&fistLive()||smd==="vasc"&&massOn()&&!!MASS.M&&!!VASC.mv&&!!VASC.geo;var m=S.c.m,list=[],q,o,box=CST.box,zr=box?Math.max(box.x1-box.x0,box.z1-box.z0)*0.62:150;
-  for(q in CST.org){o=CST.org[q];if(o&&o.pb&&o.fade>0&&!(own&&o.id===10))list.push(o);}
+  var vsim=smd==="vasc",gv=function(id){return id===9||id===11||id===12||id===13;};
+  for(q in CST.org){o=CST.org[q];if(o&&o.pb&&o.fade>0&&!(own&&o.id===10)&&!(vsim&&gv(o.id)))list.push(o);}
   CST.drawn={under:!!under,warp:warp,oes:own?"drawn":"outline",air:under?air||"":"pm"};
   if(!list.length)return;
   list.forEach(function(o){o.zr=o.id===1?1e9:-(o.cen[0]-R[2])*s+(o.cen[2]-R[3])*c;});list.sort(function(a,b){return a.zr-b.zr;});
@@ -2863,7 +2870,7 @@ function chestDraw(R,M,Y1,c,s,mesh,under,air){
   var use=function(P){if(cur===P)return;cur=P;gl.useProgram(P);gl.uniform4fv(P.u.R,R);gl.uniform4fv(P.u.M,M);gl.uniform1f(P.u.Y1,Y1);gl.uniform2f(P.u.ZR,-zr,zr);gl.uniform2f(P.u.CM,CMv[0],CMv[1]);
     if(P===POM&&!sent){sent=true;massUniforms(POM);}};
   var clip=function(a,b){CMv=[a,b];if(cur)gl.uniform2f(cur.u.CM,a,b);};
-  var one=function(o,k){var P=warp&&(o.id===6||o.id===7||o.id===8||o.id===10)?POM:PO;use(P);
+  var one=function(o,k){var P=warp&&(o.id===6||o.id===7||o.id===8||o.id===10||gv(o.id))?POM:PO;use(P);
     gl.uniform4f(P.u.FY,yLo,yLo+14,yT-11,yT-1);
     gl.uniform3fv(P.u.CO,CORG[o.id].co);gl.uniform4fv(P.u.AL,o.al);gl.uniform1f(P.u.A,o.fade*CST.vis*(k||1));
     gl.bindBuffer(gl.ARRAY_BUFFER,o.pb);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
