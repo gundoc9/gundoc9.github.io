@@ -183,6 +183,17 @@ body.loading #scp{opacity:.35}
 #scr{position:absolute;font:700 calc(18px*var(--u))/1 "Shoulders";text-shadow:0 0 3px #000,0 0 5px #000;pointer-events:none}
 body.scl #loupe{display:none}body.scl #link{display:none!important}
 body.row3 #simb,body.row3 #tstb,body.row3 #chb,body.row3 #ctb,body.row3 #scb{padding-left:calc(8px*var(--u));padding-right:calc(8px*var(--u))}
+/* Scope in the Mass and Vascular panels: the circle shows the camera's picture in place of the CT */
+.scsb{flex:none;margin-left:auto;font:400 calc(16px*var(--u))/1 "Work";padding:calc(9px*var(--u)) calc(11px*var(--u));border-radius:calc(10px*var(--u));box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);white-space:nowrap}
+.scsb[aria-pressed="true"]{background:#fff;color:#000;box-shadow:none}
+#pms .b3a{flex:0 0 100%;display:flex;align-items:center;gap:calc(8px*var(--u))}
+#bar.one #pms .b3a{display:contents}#bar.one .scsb{margin-left:0}#bar.one #msc{order:1}#bar.one #mfilm{order:2}
+body.scs #loupe{background:transparent}body.scs #cut,body.scs #mcut,body.scs #lsv{visibility:hidden}body.scs #rm{left:auto;right:9.5%}
+/* on the narrowest phones the sling's row (Double arch, Sling, Right, Left, Scope) keeps to one line: its buttons give up some of their padding */
+@media (max-width:374px){#pva .b3{gap:calc(6px*var(--u))}#vkind button,#vside button,#vsc{padding-left:calc(7px*var(--u));padding-right:calc(7px*var(--u))}}
+@media (max-width:339px){#vkind,#vside{gap:calc(4px*var(--u))}#vkind button,#vside button,#vsc{font-size:calc(15px*var(--u));padding-left:calc(5px*var(--u));padding-right:calc(5px*var(--u))}}
+/* the number keeps its own width wherever it stands: on the narrowest phones it was measured while pressed against the screen edge, where its last line wraps, and was then placed by that narrower width */
+#num{width:-webkit-max-content;width:max-content}
 /* four buttons on a narrow phone: their padding gives way first, then Test yourself is cut to Test */
 #tstb .st{display:none}
 body.row1 #simb,body.row1 #tstb,body.row1 #chb,body.row1 #ctb,body.row1 #scb{padding-left:calc(12px*var(--u));padding-right:calc(12px*var(--u))}
@@ -310,7 +321,7 @@ body.czm #ctv{cursor:zoom-out}
 </div>
 <div id="pms" role="tabpanel" aria-labelledby="tms" hidden>
 <div class="b2"><div id="mtrk" role="slider" tabindex="0" aria-label="Size of the mass" aria-valuemin="0" aria-valuemax="100"><div id="mfill"></div><div id="mthumb"></div></div><span id="mv"></span></div>
-<div class="b3"><div id="mside" role="radiogroup" aria-label="Where the mass lies"></div><div id="mhigh" role="radiogroup" aria-label="How high the mass lies"></div><button id="mfilm" type="button" aria-label="Film of a real case: which side goes down?"><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M1 .9v10.2L10.2 6z" fill="currentColor"/></svg>Film</button></div>
+<div class="b3"><div class="b3a"><div id="mside" role="radiogroup" aria-label="Where the mass lies"></div><button id="msc" class="scsb" type="button" aria-pressed="false" aria-label="Scope: the inside of the airway at this level, in the circle" hidden>Scope</button></div><div id="mhigh" role="radiogroup" aria-label="How high the mass lies"></div><button id="mfilm" type="button" aria-label="Film of a real case: which side goes down?"><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M1 .9v10.2L10.2 6z" fill="currentColor"/></svg>Film</button></div>
 <p id="mres" aria-live="polite"></p>
 </div>
 <div id="pfi" role="tabpanel" aria-labelledby="tfi" hidden>
@@ -321,7 +332,7 @@ body.czm #ctv{cursor:zoom-out}
 </div>
 <div id="pva" role="tabpanel" aria-labelledby="tva" hidden>
 <div class="b2"><div id="vtrk" role="slider" tabindex="0" aria-label="How tightly the vessels press on the airway" aria-valuemin="0" aria-valuemax="100"><div id="vfill"></div><div id="vthumb"></div></div><span id="vv"></span></div>
-<div class="b3"><div id="vkind" role="radiogroup" aria-label="Which vessels"></div><div id="vside" role="radiogroup" aria-label="The main bronchus the sling narrows" hidden></div></div>
+<div class="b3"><div id="vkind" role="radiogroup" aria-label="Which vessels"></div><div id="vside" role="radiogroup" aria-label="The main bronchus the sling narrows" hidden></div><button id="vsc" class="scsb" type="button" aria-pressed="false" aria-label="Scope: the inside of the airway at this level, in the circle" hidden>Scope</button></div>
 <p id="vres" aria-live="polite"></p>
 </div>
 <div id="tq"><p id="tqq"></p><div id="tqa" role="group" aria-label="Your answer"></div><p id="tqf" aria-live="polite"></p><div class="tqr"><span id="tqs"></span><button id="tqn" type="button" hidden>Next case</button></div></div>
@@ -347,12 +358,13 @@ body.czm #ctv{cursor:zoom-out}
 <p>There is one slice for each level of the airway, from the top of the airway shown to about a centimetre below the carina. Each is made from the scan's own slices at that height, cropped to the trunk, with the scanner's table taken out. One grey scale serves the airway, the lungs and the mediastinum: air is black, lung is dark grey, bone is white. While the level moves, the two nearest slices are blended. CT is not offered inside a simulation, because the scan shows the child's own airway.</p>
 <p>CT: Pediatric-CT-SEG, Jordan et al., The Cancer Imaging Archive, CC BY 4.0 (<a href="https://doi.org/10.7937/TCIA.X0H0-1706" target="_blank" rel="noopener">doi.org/10.7937/TCIA.X0H0-1706</a>).</p>
 <h3 id="ab-sc">The scope view</h3>
-<p>Scope, in the row with Chest and CT, puts a camera inside the child's own airway and shows what it would see. Its round picture stands under the 3D on a phone held upright, and beside it on a wider screen. It is offered on every child and on the twelve real cases, and not inside a simulation.</p>
+<p>Scope, in the row with Chest and CT, puts a camera inside the child's own airway and shows what it would see. Its round picture stands under the 3D on a phone held upright, and beside it on a wider screen. It is offered on every child and on the twelve real cases. A simulated mass and a simulated double arch or sling have a Scope of their own, in the circle.</p>
 <p>Drag up and down on the round picture to move along the airway. Drag sideways to look round, and the picture comes back to the middle when you let go. Glide travels from the top of the airway down to the carina. On a narrowed airway it waits just above the narrowing, and Narrowing goes straight there. The ring on the 3D, the circle and the number follow the camera.</p>
 <p>The picture is seen as from the child's head with the child lying face up: the front of the airway is at the top, and R marks the child's right, which is on the right. On the CT slice the child's right is on the left.</p>
 <p>The shape is the trace the 3D is built from, and nothing more. The colour, the shine and the light are drawn. A CT does not show the lining, so no cartilage rings, vessels or secretions are shown, the back wall is not marked, and nothing moves with breathing. The surface is rounded between the trace's own points, which stay where they are.</p>
 <p>The camera keeps to a path worked out for each child beforehand: at each height the point of the trachea furthest from its wall, smoothed, and checked against the trace along its whole length. It stops a little above the carina, where in most children both main bronchi are in the picture. Each traced branch fades into the dark before its end, because the trace stops there and the airway does not.</p>
 <p>The camera is a point, so it passes any narrowing, however small. A real scope has a width.</p>
+<p>In a simulated mass, and with a simulated double arch or sling, Scope in the panel puts the camera's picture in the circle, in place of the CT. The airway is the child's own, moved as the simulation moves it, and the picture follows the slider. The camera stands a little above the level the ring is on and looks down the airway at it. Where the airway has been flattened, the camera draws back until the flattened part fits in the picture. For a level below the carina it stays above the carina. Drag sideways on the circle to look round. The subglottic stenosis and the fistula have no Scope: both are drawn, and neither is part of the trace.</p>
 <h3 id="ab-lym">Three children with lymphoma</h3>
 <p>Lymphoma, in the list of children, holds three real cases: scans 12, 14 and 5 of a public set of 30 chest CT scans of children with lymphoma. Nothing in them is simulated, and Simulate and Test yourself are not offered on them. The scans come with no age, sex or weight. What is measured and marked in them, beyond the lymphoma's outline, is the work of Claude, the AI model that wrote this tool's code. No radiologist's report stands behind these scans, and they carry no diagnosis beyond lymphoma.</p>
 <p>Each of the three opens on its CT slice, with nothing drawn on it and Chest off, so that the scan can be read first. Labels, at the slice's corner, then shows the lymphoma's outline, the airway's line, the fluid and the densities. Chest shows the lymphoma and the fluid in 3D. Both go off again at each new scan. With CT on, the slices run on below the airway to the bottom of the lymphoma.</p>
@@ -515,7 +527,7 @@ if(!gl){try{g2=cv.getContext("2d");}catch(e){g2=null;}}
 if(gl){
   /* a phone may take the 3D context away from a tab in the background, and hand it back later */
   cv.addEventListener("webglcontextlost",function(e){e.preventDefault();lost=true;redraw();});
-  cv.addEventListener("webglcontextrestored",function(){lost=!glSetup();SCP.glset=false;SCP.mid=null;if(!lost&&S.c){upload(S.c);if(SIM.g)simUpload(true);if(massOn()){MASS.cid=null;MASS.glset=false;massChild();massQuick();massFull();}else MASS.glset=false;FIST.glset=false;FIST.cid=null;if(fistOn())fistEnter();chestReup();redraw();}});
+  cv.addEventListener("webglcontextrestored",function(){lost=!glSetup();SCP.glset=false;SCP.mid=null;SCS.glset=false;SCS.mid=null;if(!lost&&S.c){upload(S.c);if(SIM.g)simUpload(true);if(massOn()){MASS.cid=null;MASS.glset=false;massChild();massQuick();massFull();}else MASS.glset=false;FIST.glset=false;FIST.cid=null;if(fistOn())fistEnter();chestReup();layout();}});
 }
 
 /* ---------------- data: the child on screen, its two neighbours and three recent ones are kept; the rest are let go ---------------- */
@@ -1348,7 +1360,7 @@ function massSlice(k){
   if(now-MASS.cutT<90&&MASS.cutK>=0){clearTimeout(massCutTimer);massCutTimer=setTimeout(function(){if(massOn()&&S.k===k)massCutDraw(k);},90);}
   else massCutDraw(k);
   var kid=KIDS[S.i];
-  cv.setAttribute("aria-label",kid.who+(kid.kg?", "+kid.kg:"")+". "+(vascOn()?(VASC.kind===0?"Simulated double aortic arch":"Simulated pulmonary artery sling, narrowing the "+VSIDE[VASC.side].toLowerCase()+" main bronchus"):"Simulated mediastinal mass, "+(M?Math.round(M.D):0)+" millimetres across, "+MSIDE[MASS.side].toLowerCase()+(MASS.hi?", higher up":""))+". "+(Y>=0?Math.round(Y)+" millimetres above the carina":Math.round(-Y)+" millimetres below the carina")+(asking()?".":(pick?": "+BRN[pick.br].toLowerCase()+", "+Math.round(pick.pct)+"% of its area left.":".")+" "+$(vascOn()?"vres":"mres").textContent));
+  cv.setAttribute("aria-label",kid.who+(kid.kg?", "+kid.kg:"")+". "+(vascOn()?(VASC.kind===0?"Simulated double aortic arch":"Simulated pulmonary artery sling, narrowing the "+VSIDE[VASC.side].toLowerCase()+" main bronchus"):"Simulated mediastinal mass, "+(M?Math.round(M.D):0)+" millimetres across, "+MSIDE[MASS.side].toLowerCase()+(MASS.hi?", higher up":""))+". "+(Y>=0?Math.round(Y)+" millimetres above the carina":Math.round(-Y)+" millimetres below the carina")+(asking()?".":(pick?": "+BRN[pick.br].toLowerCase()+", "+Math.round(pick.pct)+"% of its area left.":".")+" "+$(vascOn()?"vres":"mres").textContent)+(SCS.on&&scsCan()?" The circle shows the inside of the airway from a little above this level, the front of the child at the top.":""));
   cv.setAttribute("data-k",k);cv.removeAttribute("data-m");
 }
 function massCutDraw(k){
@@ -1483,6 +1495,8 @@ function layout(){
   /* the simulation panel: under everything on a phone held upright, a single row at the top when the window is short and wide */
   var bot=0,topX=0;L.barMode="";
   bar.hidden=!SIM.on;
+  /* Scope in the Mass and Vascular panels: the camera's picture in the circle, in place of the CT */
+  var sok=scsCan();msc.hidden=vsc.hidden=!sok;L.scs=sok&&SCS.on;body.classList.toggle("scs",L.scs);
   if(SIM.on){
     var shortWide=L.wide&&(H-I.t-I.b)<560*u,inChest=chestOn();
     /* Chest beside the i where the name leaves room for it, else along the bottom on a phone held sideways; on the narrowest phones it has no place while a simulation is on */
@@ -1818,7 +1832,9 @@ function draw(){
   if(xb<xa+14){var mid=Math.min(Math.max(rx0,xa+7),Math.max(xa+7,xb-7));xa=mid-7;xb=mid+7;}
   var rxx=(xb-xa)/2,ryy=clamp(Math.min(rx,rxx)*0.24,3.5,16*L.u);
   ring.setAttribute("cx",((xa+xb)/2).toFixed(1));ring.setAttribute("cy",ry0.toFixed(1));ring.setAttribute("rx",rxx.toFixed(1));ring.setAttribute("ry",ryy.toFixed(1));
-  loupe.style.top=(lcy-L.LR)+"px";
+  loupe.style.top=(lcy-L.LR)+"px";L.lcy=lcy;
+  /* in a simulation with Scope on, the camera's picture goes under the circle; if the 3D is lost the circle is the CT's again */
+  var sv=!!gl&&!lost&&scsLive();if(sv!==L.scs){L.scs=sv;body.classList.toggle("scs",sv);}if(sv)scsDraw(L.lcx,lcy,L.LR);
   addrSoon();
   /* the tube tip by the rule: a dashed ring round the airway where the tip goes, with its name */
   var tY=null,tXZ=null;if(mo&&vascOn()&&VASC.showTip&&VASC.tipXZ){tY=VASC.tipY;tXZ=VASC.tipXZ;}else if(mo&&MASS.res&&MASS.res.tip!==null&&MASS.tipXZ&&!(vascOn()&&VASC.kind===1)){tY=MASS.res.tip;tXZ=MASS.tipXZ;}else if(fistLive()&&FIST.geo.tip!==null&&FIST.tipXZ){tY=FIST.geo.tip;tXZ=FIST.tipXZ;}
@@ -1883,13 +1899,13 @@ function simEnter(){
   else{SIM.g=null;SIM.tube=null;simUpdate(true);S.mj=SIM.g?simStart():-1;S.shownK=-1;showTab();layout();}
   setTimeout(function(){var f=SIM.mode==="mass"?$("mtrk"):SIM.mode==="vasc"?$("vtrk"):SIM.mode==="fist"?(!$("fb2").hidden?$("ftrk"):$("bx")):!$("b2").hidden?$("trk"):$("bx");f.focus({preventScroll:true});},0);
 }
-function simExit(){testExit();if(SIM.mode==="mass"||SIM.mode==="vasc")massLeave();if(SIM.mode==="fist")fistLeave();SIM.on=false;SIM.g=null;SIM.tube=null;SIM.t=null;S.mj=-1;S.shownK=-1;bar.hidden=true;if(CST.on){CST.k=1;CST.o=[0,0];}layout();if(CST.on)chestNote();simb.focus({preventScroll:true});}
+function simExit(){scsDown();testExit();if(SIM.mode==="mass"||SIM.mode==="vasc")massLeave();if(SIM.mode==="fist")fistLeave();SIM.on=false;SIM.g=null;SIM.tube=null;SIM.t=null;S.mj=-1;S.shownK=-1;bar.hidden=true;if(CST.on){CST.k=1;CST.o=[0,0];}layout();if(CST.on)chestNote();simb.focus({preventScroll:true});}
 function showTab(){var md=SIM.mode;[["tsg","psg","sgs"],["tms","pms","mass"],["tfi","pfi","fist"],["tva","pva","vasc"]].forEach(function(a){var on=md===a[2];$(a[0]).setAttribute("aria-selected",on?"true":"false");$(a[0]).tabIndex=on?0:-1;$(a[1]).hidden=!on;});}
 /* the kind of fistula a tab opens on: with atresia for the youngest, else the H-type */
 function fistPick(){if(!S.c)return;var a=KIDS[S.i].age;if(a>FAGE[0]&&a<=FAGE[1])FIST.type=1;else if(a<=FAGE[0])FIST.type=0;}
 function setMode(mode){
   if(!SIM.on||SIM.mode===mode)return;var was=SIM.mode;SIM.mode=mode;showTab();
-  if(was==="mass"||was==="vasc")massLeave();if(was==="fist")fistLeave();
+  if(was==="mass"||was==="vasc")massLeave();if(was==="fist")fistLeave();if(mode!=="mass"&&mode!=="vasc")scsFree();
   if(mode==="mass"||mode==="vasc"){SIM.g=null;SIM.tube=null;SIM.t=null;S.mj=-1;S.shownK=-1;cv.removeAttribute("data-sim");layout();massEnter();}
   else if(mode==="fist"){SIM.g=null;SIM.tube=null;SIM.t=null;S.mj=-1;S.shownK=-1;cv.removeAttribute("data-sim");fistPick();layout();fistEnter();}
   else{SIM.g=null;SIM.tube=null;simUpdate(true);S.mj=SIM.g?simStart():-1;S.shownK=-1;layout();}
@@ -3192,7 +3208,7 @@ var VSS="attribute vec3 p;attribute vec3 n;attribute float a;uniform mat4 VP;var
    the camera sees, and gives way to the surface's own where the two disagree (a thin sheet); without it, the smoothed normal alone */
 var FSD="#extension GL_OES_standard_derivatives : enable\n#define SLOPE 1\n";
 var FSS="#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n"+
-  "uniform vec3 CAM;uniform vec3 LP;uniform vec4 PRM;uniform vec4 FLD;uniform vec4 TX;uniform vec4 LT;uniform vec4 SQ;uniform vec3 C0;uniform vec3 C1;uniform vec3 C2;varying vec3 vw;varying vec3 vn;varying float va;"+
+  "uniform vec3 CAM;uniform vec3 LP;uniform vec4 PRM;uniform vec4 FLD;uniform vec4 TX;uniform vec4 LT;uniform vec4 SQ;uniform vec3 C0;uniform vec3 C1;uniform vec3 C2;varying vec3 vw;varying vec3 vn;varying float va;\n#ifdef OWN\nvarying vec3 vo;\n#define VT vo\n#else\n#define VT vw\n#endif\n"+
   "float h3(vec3 p){p=fract(p*vec3(0.1031,0.1030,0.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}"+
   /* smooth noise through a point of the surface, with its slope: one look-up gives the value and which way it rises */
   "vec4 vd(vec3 p){vec3 i=floor(p),w=fract(p);vec3 u=w*w*(3.0-2.0*w),du=6.0*w*(1.0-w);"+
@@ -3204,7 +3220,7 @@ var FSS="#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\npreci
   "void main(){vec2 q=gl_FragCoord.xy-FLD.xy;float rr=length(q)/FLD.z;if(rr>1.0)discard;"+
   "vec3 N=normalize(vn);vec3 Vv=CAM-vw;float dv=length(Vv);vec3 V=Vv/dv;\n#ifdef SLOPE\nvec3 G=cross(dFdx(vw),dFdy(vw));float gl2=dot(G,G);if(gl2>0.0){G*=inversesqrt(gl2);if(dot(G,V)<0.0)G=-G;if(dot(N,G)<0.0)N=-N;N=normalize(mix(G,N,smoothstep(0.1,0.6,dot(N,G))));}else if(dot(N,V)<0.0)N=-N;\n#else\nif(dot(N,V)<0.0)N=-N;\n#endif\n"+
   /* the lining: a mottled pink, and a fine unevenness that breaks the shine into glints */
-  "float m=vd(vw*TX.x).x;vec3 Nb=N;if(TX.z>0.0){vec4 nb=vd(vw*TX.y);vec3 g=nb.yzw;g-=dot(g,N)*N;Nb=normalize(N-TX.z*g);m=m*0.65+nb.x*0.35;}else m=m*0.65+0.175;"+
+  "float m=vd(VT*TX.x).x;vec3 Nb=N;if(TX.z>0.0){vec4 nb=vd(VT*TX.y);vec3 g=nb.yzw;g-=dot(g,N)*N;Nb=normalize(N-TX.z*g);m=m*0.65+nb.x*0.35;}else m=m*0.65+0.175;"+
   /* one lamp at the camera: it falls off with the square of the distance, counted in airway radii so that a newborn's airway and a
      teenager's are lit alike, and a little faster again with depth */
   "vec3 Lv=LP-vw;float dl=length(Lv);vec3 L=Lv/dl;float x=dl/PRM.x;"+
@@ -3286,7 +3302,7 @@ function scUpload(c){
   gl.bindBuffer(gl.ARRAY_BUFFER,B.qn);gl.bufferData(gl.ARRAY_BUFFER,m.nor,gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,B.qa);gl.bufferData(gl.ARRAY_BUFFER,scFade(m.pos,tips,SCL.tf),gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,B.qi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);
-  SCP.mid=c.d.id;SCP.n=ix.length;
+  SCP.mid=c.d.id;SCP.n=ix.length;SCS.mid=null;
 }
 function scFree(){if(SCP.mid&&gl&&!lost&&PSC){["qp","qn","qa"].forEach(function(k){gl.bindBuffer(gl.ARRAY_BUFFER,B[k]);gl.bufferData(gl.ARRAY_BUFFER,4,gl.STATIC_DRAW);});
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,B.qi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,4,gl.STATIC_DRAW);}SCP.mid=null;SCP.n=0;}
@@ -3423,8 +3439,12 @@ function scAir(W,H,I,u,rowB){
 }
 /* the camera: at the path's point for this height, looking at the path a little further down, the front of the child at the top of the picture */
 function scCam(P,y,look,asp){
-  var rs=scAtY(P.RS,P,y),r0=Math.max(0.02,scAtY(P.R,P,y)),e=scPt(P,y),t=scPt(P,y-Math.max(1.0,SCL.ahead*rs));
-  var fx=t[0]-e[0],fy=t[1]-e[1],fz=t[2]-e[2],q=Math.sqrt(fx*fx+fy*fy+fz*fz);fx/=q;fy/=q;fz/=q;
+  var rs=scAtY(P.RS,P,y),r0=Math.max(0.02,scAtY(P.R,P,y));
+  return scEye(scPt(P,y),scPt(P,y-Math.max(1.0,SCL.ahead*rs)),r0,rs,look,asp);
+}
+/* the view from a point e towards a point t, with the wall r0 away at its nearest and rs away on average round there */
+function scEye(e,t,r0,rs,look,asp){
+  var fx=t[0]-e[0],fy=t[1]-e[1],fz=t[2]-e[2],q=Math.sqrt(fx*fx+fy*fy+fz*fz)||1;fx/=q;fy/=q;fz/=q;
   /* right = forward x front, up = right x forward */
   var rx=fy,ry=-fx,rz=0;q=Math.sqrt(rx*rx+ry*ry)||1;rx/=q;ry/=q;
   var ux=ry*fz-rz*fy,uy=rz*fx-rx*fz,uz=rx*fy-ry*fx;
@@ -3451,16 +3471,24 @@ function scDraw(){
   gl.viewport(vx,vy,vw,vh);gl.scissor(vx,vy,vw,vh);
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
   var cam=scCam(P,SCP.y,SCP.look,vw/vh),rt=c.d.expD/2;SCP.cam=cam;
-  gl.useProgram(PSC);gl.uniformMatrix4fv(PSC.u.VP,false,cam.m);gl.uniform3fv(PSC.u.CAM,cam.eye);gl.uniform3fv(PSC.u.LP,cam.lamp);
-  gl.uniform4f(PSC.u.PRM,0.7*cam.rs+0.3*Math.max(cam.r,0.5*cam.rs),SCL.expo,SCL.shine,SCL.spec);
-  gl.uniform4f(PSC.u.FLD,vx+vw/2,vy+vh/2,Math.min(vw,vh)/2-1.5*k,SCL.soft);
-  gl.uniform4f(PSC.u.TX,SCL.mot/rt,SCL.bmp/rt,SCP.lite?0:SCL.bamp,SCL.vig);gl.uniform4f(PSC.u.LT,SCL.k1,SCL.k2,SCL.wrap,SCL.amb);gl.uniform4f(PSC.u.SQ,SCL.k3,SCL.gam,SCL.sat,SCL.sheen);
-  gl.uniform3fv(PSC.u.C0,SCL.c0);gl.uniform3fv(PSC.u.C1,SCL.c1);gl.uniform3fv(PSC.u.C2,SCL.c2);
+  gl.useProgram(PSC);scUni(PSC,cam,vx+vw/2,vy+vh/2,Math.min(vw,vh)/2-1.5*k,rt);scTris(SCP.n);
+  gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,cv.width,cv.height);
+}
+/* the look, handed to a scope program: the camera, its lamp, the round field (its centre and radius in the canvas's own pixels) and the lining */
+function scUni(G,cam,fx,fy,fr,rt){
+  gl.uniformMatrix4fv(G.u.VP,false,cam.m);gl.uniform3fv(G.u.CAM,cam.eye);gl.uniform3fv(G.u.LP,cam.lamp);
+  gl.uniform4f(G.u.PRM,0.7*cam.rs+0.3*Math.max(cam.r,0.5*cam.rs),SCL.expo,SCL.shine,SCL.spec);
+  gl.uniform4f(G.u.FLD,fx,fy,fr,SCL.soft);
+  gl.uniform4f(G.u.TX,SCL.mot/rt,SCL.bmp/rt,SCP.lite?0:SCL.bamp,SCL.vig);gl.uniform4f(G.u.LT,SCL.k1,SCL.k2,SCL.wrap,SCL.amb);gl.uniform4f(G.u.SQ,SCL.k3,SCL.gam,SCL.sat,SCL.sheen);
+  gl.uniform3fv(G.u.C0,SCL.c0);gl.uniform3fv(G.u.C1,SCL.c1);gl.uniform3fv(G.u.C2,SCL.c2);
+}
+/* the scope's surface, as it stands in its buffers, drawn with the program in use */
+function scTris(n){
   gl.bindBuffer(gl.ARRAY_BUFFER,B.qp);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,B.qn);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,B.qa);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,1,gl.FLOAT,false,0,0);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,B.qi);gl.drawElements(gl.TRIANGLES,SCP.n,SCP.u32?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0);
-  gl.disableVertexAttribArray(2);gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,cv.width,cv.height);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,B.qi);gl.drawElements(gl.TRIANGLES,n,SCP.u32?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0);
+  gl.disableVertexAttribArray(2);
 }
 /* a finger on the scope's picture: up and down moves the camera along the airway, sideways looks round, and the look comes back when it lets go */
 function scDown(p,e){p.sc=inside(scp,e.clientX,e.clientY);p.y0=SCP.y;p.lk=[SCP.look[0],SCP.look[1]];if(SCP.gl||SCP.to){scStop();p.was=true;scNote();}SCP.lk=0;}
@@ -3477,6 +3505,188 @@ scn.addEventListener("click",function(){if(!scopeOn())return;var y=scNar();if(y!
 /* for the tests: where the scope's picture and the 3D's part of the screen stand, and where the camera is */
 cv.scInfo=function(){return{on:scopeOn(),y:SCP.y,k:S.k,rect:L.sR||null,area:L.sA||null,P:SCP.P?{y0:SCP.P.y0,ys:SCP.P.ys,yc:SCP.P.yc,D:SCP.P.D,n:SCP.P.n}:null,nar:scopeOn()?scNar():null,glide:!!SCP.gl,to:!!SCP.to,look:SCP.look,tris:SCP.n/3,cam:SCP.cam?{r:SCP.cam.r,near:SCP.cam.near,eye:SCP.cam.eye,f:SCP.cam.f}:null,loupe:SCP.loupe,step:SCP.step,lite:!!SCP.lite};};
 cv.scLook=SCL;cv.scCamAt=function(y){var P=SCP.P;if(!P)return null;var c=scCam(P,clamp(y,P.ys,P.y0),[0,0],1);return{e:c.eye,f:c.f,r:c.r,rs:c.rs,near:c.near};};cv.scY=function(y,a,b){if(!scopeOn())return;scStop();SCP.lk=0;SCP.look=[a||0,b||0];scSetY(y);redraw();};
+/* ---------------- Scope in a simulation: the camera's picture in the circle, in place of the CT ---------------- */
+/* A simulated mass, or simulated vessels, move the child's own airway. Here the scope's surface is moved by the same flow, in its vertex
+   shader as the 3D's airway is (MGL, MGLF), and the camera's path is moved with it. The camera stands on the path a little above the level
+   the ring is on and looks down the airway at it; for a level below the carina it stays at its lowest point above the carina. The lining
+   keeps to the tissue (its mottling is read at each point's own place before the move), so it does not swim as the slider moves.
+   Not offered for the subglottic stenosis or the fistula: both are drawn, and neither is part of the trace. */
+var SCS={on:false,glset:false,cid:null,P:null,G:null,mid:null,n:0,y:null,off:1.2,fd:0.1,fl:0.75,fit:0.6,nmax:2.2,bmax:2.6,rg:null,back:0,tl:0,lev:1,look:[0,0],lk:0,go:false,wc:null,cam:null,hold:null};
+var PSM=null,PBK=null,msc=$("msc"),vsc=$("vsc");
+var VSSM=MGL+MGLF+"attribute vec3 p;attribute vec3 n;attribute float a;uniform mat4 VP;uniform float A;varying vec3 vw;varying vec3 vn;varying float va;varying vec3 vo;"+
+  /* the normal is turned by the same move, as the 3D's is (finite differences). The step, A, is a tenth of the airway's width: the squeeze
+     has a crease where its reach ends, which a lamp inside the airway would pick out, and a step this wide rounds it off */
+  "void main(){vec3 q=mfwd(p);float e=A;vec3 j1=(mfwd(p+vec3(e,0.0,0.0))-q)/e,j2=(mfwd(p+vec3(0.0,e,0.0))-q)/e,j3=(mfwd(p+vec3(0.0,0.0,e))-q)/e;"+
+  "vec3 m=n.x*cross(j2,j3)+n.y*cross(j3,j1)+n.z*cross(j1,j2);float l=length(m);vw=q;vn=l>1e-6?m/l:n;va=a;vo=p;gl_Position=VP*vec4(q,1.0);}";
+/* the circle's own disc, black and as far away as anything can be, under the scope's picture */
+var VSBK="attribute vec2 p;void main(){gl_Position=vec4(p,0.9999,1.0);}";
+var FSBK="#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform vec4 FLD;void main(){vec2 q=(gl_FragCoord.xy-FLD.xy)/FLD.z;if(dot(q,q)>1.0)discard;gl_FragColor=vec4(0.0,0.0,0.0,1.0);}";
+function scsGLSetup(){
+  if(SCS.glset)return !!PSM;SCS.glset=true;PSM=null;PBK=null;SCS.mid=null;if(!scGLSetup())return false;
+  try{PSM=gl.getExtension("OES_standard_derivatives")?prog(VSSM,FSD+"#define OWN 1\n"+FSS,["p","n","a"]):null;if(!PSM)PSM=prog(VSSM,"#define OWN 1\n"+FSS,["p","n","a"]);
+    PBK=prog(VSBK,FSBK,["p"]);if(!PBK)PSM=null;
+    B.qq=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,B.qq);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);}catch(e){PSM=null;}
+  return !!PSM;
+}
+/* the circle can show the scope: a mass or the vessels are on (never in a test), and the 3D is there to draw it */
+function scsCan(){return massOn()&&!TEST.on&&!opening&&scCan()&&scsGLSetup();}
+function scsLive(){return SCS.on&&scsCan()&&!!MASS.M&&!gl.isContextLost();}
+/* what the scope needs from the child in a simulation: its path, and its own triangles in bands of height, for finding the wall near the camera */
+function scsChild(){
+  var c=S.c,id=c.d.id;if(SCS.cid===id)return;
+  SCS.cid=id;SCS.P=scPath(id);SCS.y=null;SCS.wc=null;SCS.look=[0,0];SCS.lk=0;
+  var pos=c.m.pos,idx=c.m.idx,nv=pos.length/3,nf=idx.length/3,hb=1,ymax=-1e9,ymin=1e9,i;
+  for(i=0;i<nv;i++){var y=pos[3*i+1];if(y>ymax)ymax=y;if(y<ymin)ymin=y;}
+  var nb=Math.max(1,Math.ceil((ymax-ymin)/hb)+1),bs=new Int32Array(nb+1),bin=new Int32Array(nf);
+  for(i=0;i<nf;i++){var b=clamp(Math.floor((ymax-(pos[3*idx[3*i]+1]+pos[3*idx[3*i+1]+1]+pos[3*idx[3*i+2]+1])/3)/hb),0,nb-1);bin[i]=b;bs[b+1]++;}
+  for(i=0;i<nb;i++)bs[i+1]+=bs[i];
+  var bt=new Int32Array(nf),at=bs.slice(0,nb);for(i=0;i<nf;i++)bt[at[bin[i]]++]=i;
+  SCS.G={hb:hb,ymax:ymax,nb:nb,bs:bs,bt:bt,mv:new Float32Array(3*nv),st:new Int32Array(nv),tl:new Int32Array(nf),vl:new Int32Array(nv)};
+}
+/* the square of the distance from a point to a triangle of moved corners (Ericson, Real-Time Collision Detection, 5.1.5) */
+function scsPT(px,py,pz,V,a,b,c){
+  var ax=V[3*a],ay=V[3*a+1],az=V[3*a+2],abx=V[3*b]-ax,aby=V[3*b+1]-ay,abz=V[3*b+2]-az,acx=V[3*c]-ax,acy=V[3*c+1]-ay,acz=V[3*c+2]-az,apx=px-ax,apy=py-ay,apz=pz-az;
+  var d1=abx*apx+aby*apy+abz*apz,d2=acx*apx+acy*apy+acz*apz;
+  if(d1<=0&&d2<=0)return apx*apx+apy*apy+apz*apz;
+  var bpx=apx-abx,bpy=apy-aby,bpz=apz-abz,d3=abx*bpx+aby*bpy+abz*bpz,d4=acx*bpx+acy*bpy+acz*bpz;
+  if(d3>=0&&d4<=d3)return bpx*bpx+bpy*bpy+bpz*bpz;
+  var vc=d1*d4-d3*d2,v,w,qx,qy,qz;
+  if(vc<=0&&d1>=0&&d3<=0){v=d1/(d1-d3);qx=apx-v*abx;qy=apy-v*aby;qz=apz-v*abz;return qx*qx+qy*qy+qz*qz;}
+  var cpx=apx-acx,cpy=apy-acy,cpz=apz-acz,d5=abx*cpx+aby*cpy+abz*cpz,d6=acx*cpx+acy*cpy+acz*cpz;
+  if(d6>=0&&d5<=d6)return cpx*cpx+cpy*cpy+cpz*cpz;
+  var vb=d5*d2-d1*d6;
+  if(vb<=0&&d2>=0&&d6<=0){w=d2/(d2-d6);qx=apx-w*acx;qy=apy-w*acy;qz=apz-w*acz;return qx*qx+qy*qy+qz*qz;}
+  var va=d3*d6-d5*d4;
+  if(va<=0&&d4-d3>=0&&d5-d6>=0){w=(d4-d3)/((d4-d3)+(d5-d6));qx=bpx-w*(acx-abx);qy=bpy-w*(acy-aby);qz=bpz-w*(acz-abz);return qx*qx+qy*qy+qz*qz;}
+  var den=1/(va+vb+vc);v=vb*den;w=vc*den;qx=apx-abx*v-acx*w;qy=apy-aby*v-acy*w;qz=apz-abz*v-acz*w;return qx*qx+qy*qy+qz*qz;
+}
+/* the child's own triangles round a stretch of the path, from a point a to a point b of it as they were before the move: those whose middle
+   lies within rho of the line between the two, across the airway. Their corners are moved by the simulation's flow, each once for each state
+   of the simulation. The triangles are left in G.tl, their moved corners in G.mv; the count comes back */
+function scsNear(a,b,pad,rho){
+  var c=S.c,G=SCS.G,pos=c.m.pos,idx=c.m.idx,yh=Math.max(a[1],b[1])+pad,yl=Math.min(a[1],b[1])-pad,dy=b[1]-a[1],r2=rho*rho;
+  var b0=clamp(Math.floor((G.ymax-yh)/G.hb),0,G.nb-1),b1=clamp(Math.floor((G.ymax-yl)/G.hb),0,G.nb-1),T=G.tl,V=G.vl,st=G.st,mv=G.mv,sv=MASS.ver+1,nt=0,nq=0,i,j,v;
+  for(i=G.bs[b0];i<G.bs[b1+1];i++){var f=G.bt[i],p=idx[3*f],q=idx[3*f+1],r=idx[3*f+2];
+    var cy=(pos[3*p+1]+pos[3*q+1]+pos[3*r+1])/3,t=Math.abs(dy)>1e-6?clamp((cy-a[1])/dy,0,1):0;
+    var dx=(pos[3*p]+pos[3*q]+pos[3*r])/3-(a[0]+(b[0]-a[0])*t),dz=(pos[3*p+2]+pos[3*q+2]+pos[3*r+2])/3-(a[2]+(b[2]-a[2])*t);if(dx*dx+dz*dz>r2)continue;
+    T[nt++]=f;if(st[p]!==sv){st[p]=sv;V[nq++]=p;}if(st[q]!==sv){st[q]=sv;V[nq++]=q;}if(st[r]!==sv){st[r]=sv;V[nq++]=r;}}
+  if(nq){var u=new Float32Array(3*nq);for(j=0;j<nq;j++){v=V[j];u[3*j]=pos[3*v];u[3*j+1]=pos[3*v+1];u[3*j+2]=pos[3*v+2];}
+    var o=massForward(MASS.M,u);for(j=0;j<nq;j++){v=V[j];mv[3*v]=o[3*j];mv[3*v+1]=o[3*j+1];mv[3*v+2]=o[3*j+2];}}
+  SCS.nt=nt;
+  return nt;
+}
+/* how near the wall, where the simulation has put it, is to a point of the moved path (e0 before the move, em after): the exact distance
+   to the nearest of the moved triangles round it */
+function scsWall(e0,em,R0){
+  var P=SCS.P,G=SCS.G,idx=S.c.m.idx,nt=scsNear(e0,e0,Math.max(0.8*R0,0.25*P.D)+1.5,Math.max(3*R0,0.8*P.D)+1.5),best=1e18,i;
+  for(i=0;i<nt;i++){var f=G.tl[i],d2=scsPT(em[0],em[1],em[2],G.mv,idx[3*f],idx[3*f+1],idx[3*f+2]);if(d2<best)best=d2;}
+  return nt&&best<1e17?Math.sqrt(best):R0;
+}
+/* The trachea's own rings, one for each level of the scan (the mass's base has them), top to bottom, each as up to 16 of its points */
+function scsRings(){
+  var R=[],P=S.c.m.pos,pts=[],L0=MASS.base.rings.filter(function(r){return r.br==="T"&&r.whole;}).sort(function(a,b){return b.Y-a.Y;});
+  L0.forEach(function(r){var e=r.e,n=r.n,st=Math.max(1,Math.floor(n/16)),o={Y:r.Y,i:pts.length/3,m:0},j;
+    for(j=0;j<n;j+=st){var a=e[3*j],b=e[3*j+1],f=e[3*j+2];pts.push(P[3*a]+(P[3*b]-P[3*a])*f,P[3*a+1]+(P[3*b+1]-P[3*a+1])*f,P[3*a+2]+(P[3*b+2]-P[3*a+2])*f);o.m++;}
+    R.push(o);});
+  var q=new Float32Array(pts),W=scsSee(q,R);R.forEach(function(o,i){o.e0=Math.max(W[i][0],0.05);o.t0=Math.max(W[i][1],0.05);});
+  return{R:R,pts:q,ver:-1,N:[]};
+}
+/* each ring's two half-widths as a camera looking along the airway sees it: across its wider way and across its narrower. The airway's
+   line runs through the rings' middles; each ring's points are laid on the plane square to that line, and the two widths are those of the
+   ellipse that fits them */
+function scsSee(q,R){
+  var n=R.length,C=new Float32Array(3*n),out=[],i,j,o;
+  for(i=0;i<n;i++){o=R[i];var x=0,y=0,z=0;for(j=o.i;j<o.i+o.m;j++){x+=q[3*j];y+=q[3*j+1];z+=q[3*j+2];}C[3*i]=x/o.m;C[3*i+1]=y/o.m;C[3*i+2]=z/o.m;}
+  for(i=0;i<n;i++){o=R[i];var a=Math.max(0,i-1),b=Math.min(n-1,i+1),tx=C[3*b]-C[3*a],ty=C[3*b+1]-C[3*a+1],tz=C[3*b+2]-C[3*a+2],tl=Math.sqrt(tx*tx+ty*ty+tz*tz);
+    if(tl<1e-6){tx=0;ty=-1;tz=0;}else{tx/=tl;ty/=tl;tz/=tl;}
+    var ux=ty,uy=-tx,ul=Math.sqrt(ux*ux+uy*uy);if(ul<1e-6){ux=1;uy=0;}else{ux/=ul;uy/=ul;}
+    var vx=-tz*uy,vy=tz*ux,vz=tx*uy-ty*ux,suu=0,suv=0,svv=0;
+    for(j=o.i;j<o.i+o.m;j++){var dx=q[3*j]-C[3*i],dy=q[3*j+1]-C[3*i+1],dz=q[3*j+2]-C[3*i+2],pu=dx*ux+dy*uy,pv=dx*vx+dy*vy+dz*vz;suu+=pu*pu;suv+=pu*pv;svv+=pv*pv;}
+    suu/=o.m;suv/=o.m;svv/=o.m;var hf=(suu+svv)/2,dt=Math.sqrt((suu-svv)*(suu-svv)/4+suv*suv);
+    out.push([Math.sqrt(2*Math.max(0,hf+dt)),Math.sqrt(2*Math.max(0,hf-dt))]);}
+  return out;
+}
+/* What the camera must keep clear of. Where the simulation has changed a ring of the trachea (by a tenth to a quarter of its width, either
+   way) and left it flat (about half as deep as it is wide, or less), the ring reads from close to as a fold across the picture. It is to
+   be seen whole: the camera stands far enough above it for its width to fit across the picture. Each such ring gives a height the camera
+   stays above while the ring is in front of it; the heights grow smoothly as a ring changes, so the camera draws back smoothly with the
+   slider. A ring that is narrowed and still roundish asks for nothing: the camera may stand close to it, as in any airway */
+function scsClear(){
+  var G=SCS.rg;if(!G||G.cid!==S.c.d.id){G=SCS.rg=scsRings();G.cid=S.c.d.id;}
+  if(G.ver===MASS.ver)return G.N;
+  var W=scsSee(massForward(MASS.M,G.pts),G.R),N=[],D=SCS.P.D;
+  G.R.forEach(function(o,i){var e=W[i][0],t=W[i][1],c=Math.max(Math.abs(e/o.e0-1),Math.abs(t/o.t0-1)),f=smooth01((c-0.1)/0.15)*smooth01((SCS.fl-t/Math.max(e,1e-6))/0.25);
+    if(f>0)N.push([o.Y,o.Y+f*Math.min(e/SCS.fit,SCS.nmax*D)]);});
+  G.ver=MASS.ver;G.N=N;G.W=W;return N;
+}
+/* the camera's height on the path for a level: a little above it, and never below the lowest point the camera goes to */
+function scsYof(k){
+  var P=SCS.P,yb=clamp(S.c.d.sl.Y[k]+SCS.off*P.D,P.ys,P.y0),y=yb,N=scsClear(),i,more=true;
+  /* above every flattened ring that is in front of it: one above the camera comes in front once the camera has gone up past it */
+  while(more){more=false;for(i=0;i<N.length;i++)if(N[i][0]<y&&N[i][1]>y){y=N[i][1];more=true;}}
+  y=Math.min(P.y0,y,yb+SCS.bmax*P.D);SCS.back=y-yb;
+  return y;
+}
+/* the camera in a simulation: the path's point for this height and the point it looks at, both where the simulation has put them */
+function scsCam(y,asp){
+  var P=SCS.P,M=MASS.M,R0=Math.max(0.02,scAtY(P.R,P,y)),RS0=scAtY(P.RS,P,y),e0=scPt(P,y),t0=scPt(P,y-Math.max(1.0,SCL.ahead*RS0));
+  var q=massForward(M,new Float32Array([e0[0],e0[1],e0[2],t0[0],t0[1],t0[2]])),e=[q[0],q[1],q[2]],w=SCS.wc;
+  if(!w||w.sv!==MASS.ver||w.y!==y)w=SCS.wc={sv:MASS.ver,y:y,r:scsWall(e0,e,R0)};
+  /* the light is counted in airway radii: where the wall has come in, the radius it is counted in comes in with it */
+  var r0=Math.max(0.02,w.r),kq=clamp(r0/R0,0.2,1.5);
+  return scEye(e,[q[3],q[4],q[5]],r0,RS0*(0.35+0.65*kq),SCS.look,asp);
+}
+/* the child's surface for the circle. The circle is small: each triangle is split into four once (the scope's own picture splits twice;
+   in the circle the two cannot be told apart, and a quarter of the points move four times as fast) */
+function scsUpload(c){
+  var m={pos:c.m.pos,nor:c.m.nor,idx:c.m.idx},P=SCS.P,l;
+  for(l=0;l<SCS.lev;l++){var q=scSplit(m.pos,m.nor,m.idx);if(!SCP.u32&&q.pos.length/3>65535)break;m=q;}
+  var tips=P.tips.filter(function(t){return t[1]<P.y0-3;}),ix=SCP.u32?m.idx:new Uint16Array(m.idx);
+  gl.bindBuffer(gl.ARRAY_BUFFER,B.qp);gl.bufferData(gl.ARRAY_BUFFER,m.pos,gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,B.qn);gl.bufferData(gl.ARRAY_BUFFER,m.nor,gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,B.qa);gl.bufferData(gl.ARRAY_BUFFER,scFade(m.pos,tips,SCL.tf),gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,B.qi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);
+  SCS.mid=c.d.id;SCS.n=ix.length;SCP.mid=null;SCP.n=0;
+}
+function scsFree(){if(SCS.mid&&gl&&!lost&&PSC){["qp","qn","qa"].forEach(function(k){gl.bindBuffer(gl.ARRAY_BUFFER,B[k]);gl.bufferData(gl.ARRAY_BUFFER,4,gl.STATIC_DRAW);});
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,B.qi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,4,gl.STATIC_DRAW);}SCS.mid=null;SCS.n=0;}
+/* the scope's picture under the circle (centre and radius in the page's own units), drawn into the 3D's canvas after everything else */
+function scsDraw(cx,cy,R){
+  var c=S.c;scsChild();var P=SCS.P;if(!P||!MASS.M)return;
+  if(SCS.mid!==c.d.id)scsUpload(c);
+  /* its height follows the level: when the level changes the camera travels there */
+  var now=performance.now(),yt=SCS.hold!==null?SCS.hold:scsYof(S.k),dt=SCS.go?clamp(now-SCS.tl,0,50):16;SCS.tl=now;
+  if(SCS.y===null||reduce||SCS.hold!==null||Math.abs(yt-SCS.y)<0.004*P.D){SCS.y=yt;SCS.go=false;}
+  else{SCS.y+=(yt-SCS.y)*(1-Math.exp(-dt/85));SCS.go=true;redraw();}
+  /* the look springs back to the middle once the finger has let go */
+  if(SCS.lk){var lt=clamp((now-SCS.lk.t0)/320,0,1),le=1-Math.pow(1-lt,3);SCS.look=[SCS.lk.a[0]*(1-le),SCS.lk.a[1]*(1-le)];if(lt>=1){SCS.lk=0;SCS.look=[0,0];}else redraw();}
+  var k=cv.width/L.W,H=cv.height,rr=R+2,vw=Math.round(2*rr*k),vx=Math.round((cx-rr)*k),vy=H-Math.round((cy-rr)*k)-vw,fx=cx*k,fy=H-cy*k,fr=R*k+1;
+  var cam=scsCam(SCS.y,1);SCS.cam=cam;
+  gl.enable(gl.SCISSOR_TEST);gl.scissor(vx,vy,vw,vw);gl.viewport(vx,vy,vw,vw);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
+  gl.depthFunc(gl.ALWAYS);gl.useProgram(PBK);gl.uniform4f(PBK.u.FLD,fx,fy,fr,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,B.qq);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  gl.depthFunc(gl.LEQUAL);gl.useProgram(PSM);massUniforms(PSM);gl.uniform1f(PSM.u.A,Math.max(0.02,SCS.fd*P.D));scUni(PSM,cam,fx,fy,fr,c.d.expD/2);scTris(SCS.n);
+  gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,cv.width,cv.height);
+}
+/* a finger on the circle with the scope in it: sideways it looks round, and the look comes back when it lets go; up and down it moves the level, as on the CT */
+function scsHold(p){p.ss=true;p.lk=[SCS.look[0],SCS.look[1]];SCS.lk=0;}
+function scsLook(p,dx,dy){var g=1.15/Math.max(90,2*L.LR),m=0.52;SCS.look=[clamp(p.lk[0]-dx*g,-m,m),clamp(p.lk[1]+dy*g,-m,m)];redraw();}
+function scsLet(p){if(p.ax==="l"||SCS.look[0]||SCS.look[1]){if(reduce){SCS.lk=0;SCS.look=[0,0];}else SCS.lk={t0:performance.now(),a:[SCS.look[0],SCS.look[1]]};redraw();}}
+function scsBtn(){var on=SCS.on?"true":"false";msc.setAttribute("aria-pressed",on);vsc.setAttribute("aria-pressed",on);}
+function scsNote(){cv.setAttribute("data-scs",JSON.stringify({on:SCS.on,live:!!L.scs,k:S.k,y:SCS.y===null?null:Math.round(SCS.y*100)/100}));}
+/* Scope in the Mass and Vascular panels: on, the circle shows the camera's picture; off, the CT again */
+function scsSet(on){
+  on=!!on&&scsCan();SCS.on=on;scsBtn();SCS.y=null;SCS.look=[0,0];SCS.lk=0;if(!on)scsFree();
+  layout();scsNote();
+}
+/* the simulation ends: the circle is the CT's again */
+function scsDown(){if(SCS.on){SCS.on=false;scsBtn();}scsFree();SCS.cid=null;SCS.P=null;SCS.G=null;SCS.rg=null;SCS.wc=null;SCS.cam=null;SCS.y=null;cv.removeAttribute("data-scs");}
+msc.addEventListener("click",function(){scsSet(!SCS.on);});vsc.addEventListener("click",function(){scsSet(!SCS.on);});
+/* for the tests */
+cv.scsInfo=function(){var P=SCS.P,r=MASS.res,cm=SCS.cam;return{on:SCS.on,live:!!L.scs,can:scsCan(),y:SCS.y,k:S.k,levelY:S.c?S.c.d.sl.Y[S.k]:null,to:SCS.y!==null&&S.c&&SCS.P?Math.abs(scsYof(S.k)-SCS.y)>0.004*SCS.P.D:false,look:SCS.look,tris:SCS.n/3,ver:MASS.ver,nt:SCS.nt,off:SCS.off,back:SCS.back,
+  circle:{x:L.lcx,y:L.lcy,r:L.LR},P:P?{y0:P.y0,ys:P.ys,yc:P.yc,D:P.D,n:P.n,dy:P.dy}:null,cam:cm?{r:cm.r,rs:cm.rs,near:cm.near,eye:cm.eye,f:cm.f}:null,
+  best:r&&r.best?{br:r.best.br,pct:r.best.pct,k:r.best.k,y:r.best.y,Y:S.c.d.sl.Y[r.best.k]}:null};};
+cv.scsTune=function(o){for(var k in o)SCS[k]=o[k];if(SCS.rg)SCS.rg.ver=-1;SCS.mid=null;SCS.y=null;redraw();};cv.scsY=function(y){SCS.hold=(y===null||y===undefined)?null:y;redraw();};
 /* SCOPE-PAGE-END */
 /* ---------------- a first turn, so it is plain the airway is 3D ---------------- */
 function startIntro(){
@@ -3510,14 +3720,16 @@ document.addEventListener("pointerdown",function(e){
   /* on the slice, a drag moves the level from where it is; a level on its way stops where the finger finds it */
   if(ctOn()){CTS.to=null;pd.lp=false;pd.ct=inside(ctp,e.clientX,e.clientY);pd.f=ctF();}
   if(scopeOn())scDown(pd,e);
+  if(L.scs&&pd.lp)scsHold(pd);
   cv.style.cursor="grabbing";
 });
 document.addEventListener("pointermove",function(e){
   if(pts[e.pointerId])pts[e.pointerId]=[e.clientX,e.clientY];
   if(pinch){var pk=Object.keys(pts);if(pk.length>=2){var pa=pts[pk[0]],pb=pts[pk[1]];chestZoomAt(clamp(pinch.k*Math.sqrt((pa[0]-pb[0])*(pa[0]-pb[0])+(pa[1]-pb[1])*(pa[1]-pb[1]))/pinch.d,Math.min(1,L.kmin||1),3),pinch.k,pinch.o,pinch.m,[(pa[0]+pb[0])/2,(pa[1]+pb[1])/2]);}e.preventDefault();return;}
   if(!pd||e.pointerId!==pd.id)return;var dx=e.clientX-pd.x,dy=e.clientY-pd.y;
-  if(!pd.ax){if(Math.abs(dx)+Math.abs(dy)<7)return;pd.ax=pd.sc?(Math.abs(dx)>Math.abs(dy)?"l":"s"):(!pd.ct&&Math.abs(dx)>Math.abs(dy)&&turns())?"t":"s";}
+  if(!pd.ax){if(Math.abs(dx)+Math.abs(dy)<7)return;pd.ax=pd.sc||pd.ss?(Math.abs(dx)>Math.abs(dy)?"l":"s"):(!pd.ct&&Math.abs(dx)>Math.abs(dy)&&turns())?"t":"s";}
   if(pd.ax==="t"){S.yaw=pd.yaw+dx*0.0105;redraw();}
+  else if(pd.ss&&pd.ax==="l")scsLook(pd,dx,dy);
   else if(scopeOn())scMove(pd,e,dx,dy);
   else if(ctOn())ctGo(pd.ct?pd.f+dy/CTS.step:ctAt(e.clientY),false);
   else if(pd.lp)setU(pd.u+dy/L.step);
@@ -3528,6 +3740,7 @@ function end(e){
   delete pts[e.pointerId];if(pinch){if(Object.keys(pts).length<2)pinch=null;return;}
   if(!pd||e.pointerId!==pd.id)return;
   /* on the scope's picture: the look comes back to the middle, and a tap does nothing more than stop a glide */
+  if(pd.ss)scsLet(pd);
   if(pd.sc!==undefined&&scopeOn()){scUp(pd);if(pd.sc){pd=null;cv.style.cursor="grab";return;}}
   /* a double tap turns the picture back to the front; on the whole chest it also goes between the close frame and the whole ribcage */
   if(!pd.ax&&e.type==="pointerup"){var now=performance.now();if(now-lastTap<330&&!pd.ct){lastTap=0;easeYaw();if(chestOn())chestZoomTo(chestK()>0.985&&chestK()<1.015?(L.kmin||1):1);}else{lastTap=now;if(pd.ct){if(inside(ctv,e.clientX,e.clientY))ctZoom();}else if(chestPlain()){if(!pd.lp)chestTap(e.clientX,e.clientY);}else if(!pd.lp)setU(uAt(e.clientY));}}
@@ -3617,7 +3830,7 @@ $("mfilm").addEventListener("click",filmOpen);
 $("fload").addEventListener("click",function(){if(this.getAttribute("data-err"))filmLoad();});
 
 /* ---------------- a link to the case on screen ---------------- */
-/* The address after # names the child, and the simulation with its settings when one is on: 920AD27A, 920AD27A-mass-1-60. A last -c is the whole chest, a last -ct the CT, a last -s the scope.
+/* The address after # names the child, and the simulation with its settings when one is on: 920AD27A, 920AD27A-mass-1-60. A last -c is the whole chest, a last -ct the CT, a last -s the scope (on a mass or the vessels, the scope in the circle).
    Letters, digits and hyphens only, so the address passes through a page that frames this one. */
 var LINK=null;
 function caseCode(){
@@ -3626,9 +3839,10 @@ function caseCode(){
   if(TEST.on)return id;var ch=CST.on&&chestCan()?"-c":"";
   if(!SIM.on)return id+ch+(CTS.on&&ctCan()?"-ct":"")+(SCP.on&&scCan()?"-s":"");
   if(SIM.mode==="sgs")return id+"-sgs-"+pc(SIM.p)+"-"+SIM.b+ch;
-  if(SIM.mode==="mass")return id+"-mass-"+MASS.side+"-"+pc(MASS.p)+(MASS.hi?"-1":"")+ch;
+  var ss=SCS.on&&scCan()?"-s":"";
+  if(SIM.mode==="mass")return id+"-mass-"+MASS.side+"-"+pc(MASS.p)+(MASS.hi?"-1":"")+ch+ss;
   if(SIM.mode==="fist")return id+"-fist-"+FIST.type+"-"+pc(FIST.p[FIST.type])+ch;
-  if(SIM.mode==="vasc")return id+"-vasc-"+VASC.kind+"-"+VASC.side+"-"+pc(VASC.p)+ch;
+  if(SIM.mode==="vasc")return id+"-vasc-"+VASC.kind+"-"+VASC.side+"-"+pc(VASC.p)+ch+ss;
   return id+ch;
 }
 function caseParse(h){
@@ -3659,6 +3873,7 @@ function linkApply(){
   else if(o.mode==="mass"){MASS.side=o.side;MASS.p=o.p;MASS.hi=o.hi||0;}
   else if(o.mode==="fist"){FIST.type=o.type;FIST.p[o.type]=o.p;}
   else{VASC.kind=o.kind;VASC.side=o.side;VASC.p=o.p;}
+  SCS.on=!!o.sc&&(o.mode==="mass"||o.mode==="vasc")&&scCan();scsBtn();
   simEnter();
   /* the Fistula tab opens on the kind usual for the age: the link's own kind goes back in */
   if(o.mode==="fist"&&FIST.type!==o.type){FIST.type=o.type;FIST.p[o.type]=o.p;fistEnter();}
