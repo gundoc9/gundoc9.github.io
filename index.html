@@ -86,6 +86,34 @@ footer .wrap{display:flex;flex-direction:column;gap:18px}
 }
 @media (min-width:760px) and (max-width:1149px){footer .wrap{flex-direction:column;align-items:flex-start}}
 @media (min-width:1150px){.body .wrap{grid-template-rows:auto 1fr}.body img{grid-row:1 / span 2}.sent{align-self:start}.btns{align-self:start;padding-top:28px}}
+
+/* The two buttons beside the photo on a phone */
+@media (max-width:759px){
+ .body .wrap{display:grid;grid-template-columns:58% minmax(0,1fr);column-gap:14px}
+ .body img{grid-column:1;grid-row:1;width:100%;height:auto;aspect-ratio:3/4}
+ .btns{grid-column:2;grid-row:1;align-self:end;flex-direction:column;flex-wrap:nowrap;gap:10px;padding:0;margin:0}
+ .b1,.b2{justify-content:center;width:100%;padding:0 8px;white-space:nowrap}
+ .sent{grid-column:1 / -1;grid-row:2}
+ .paths{grid-column:1 / -1;grid-row:3;margin-top:30px}
+}
+
+/* The three doors in the site's serif, larger, with darker text */
+.paths b{font:400 22px/1.2 'Young Serif',Georgia,serif;text-decoration-thickness:2px;text-underline-offset:6px}
+.paths span{color:var(--ink);font-size:16px;line-height:1.45}
+.paths div{padding:20px 0 22px}
+.paths .pl{margin-top:-20px;padding:20px 0 11px}
+@media (min-width:760px){
+ .paths{gap:0 32px}
+ .paths div{padding:26px 0 8px}
+ .paths .pl{margin-top:-26px;padding:26px 0 12px}
+ .paths b{font-size:20px}
+ .paths span{font-size:15.5px;line-height:1.5}
+}
+@media (min-width:1150px){
+ .paths{gap:0 36px}
+ .paths b{font-size:24px}
+ .paths span{font-size:16.5px}
+}
 </style>
 </head>
 <body>
