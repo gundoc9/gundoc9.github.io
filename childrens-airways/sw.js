@@ -3,7 +3,7 @@
    or when the network takes longer than four seconds.
    Each child's files are kept on the phone the first time they are opened, its CT slices the first time CT is opened on that child:
    they come from the phone's copy after that, refreshed in the background when there is signal. The film is not kept: it streams. */
-var SHELL = "ca-shell-1", DATA = "ca-data", KEEP = 700, WAIT = 4000;
+var SHELL = "ca-shell-1", DATA = "ca-data", KEEP = 750, WAIT = 4000;
 var FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {
