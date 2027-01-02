@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ganeshsivasankara.com/sitemap.xml
+Sitemap: https://ganeshsivasankara.com/built-between-cases/sitemap.xml

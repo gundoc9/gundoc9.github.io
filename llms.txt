@@ -39,7 +39,7 @@ I have worked as an anaesthetist in the UK and Saudi Arabia for more than twenty
 
 ## Lists
 
-- [Built Between Cases](https://ganeshsivasankara.com/built-between-cases/): tools for anaesthesia and intensive care that clinicians have built, most of them with AI, listed by area, by maker and by date, each opened and checked, with its maker and the AI they used where that is known.
+- [Built Between Cases](https://ganeshsivasankara.com/built-between-cases/): a directory of tools for anaesthesia and intensive care (ICU) that clinicians have built, many of them with AI: simulators, references, calculators, teaching sites, literature feeds and logbooks, listed by area, by maker and by date, each opened and checked, with its maker and the AI they used where that is known.
 
 ## Writing
 
